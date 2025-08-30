@@ -1,0 +1,100 @@
+﻿@page
+@model WebFreshMart.Pages.OrderHistoryModel
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+    var userId = Request.Cookies["UserId"];
+    var token = Request.Cookies["AuthToken"];
+}
+<div id="content" class="site-content">
+    <div id="breadcrumb">
+        <div class="container">
+            <h2 class="title">Shopping Cart</h2>
+            <ul class="breadcrumb">
+                <li><a href="/" title="Home">Home</a></li>
+                <li><span>Shopping Cart</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-cart">
+            <div class="table-responsive">
+                <table class="cart-summary table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn hàng</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thanh toán</th>
+                            <th>Ngày tạo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-list"></tbody>
+                    
+                    
+                </table>
+            </div>
+            <div class="checkout-btn">
+                <a href="/Home" class="btn btn-primary pull-right">
+                    <span>Về trang chủ</span>
+                    <i class="fa fa-angle-right ml-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const userId = '@userId';
+        const authToken = '@token';
+
+        if (!authToken) {
+            console.error('Không tìm thấy token JWT');
+            alert('Vui lòng đăng nhập để tiếp tục');
+            window.location.href = '/Login';
+        }
+
+        async function loadOrders() {
+            try {
+                console.log(`Gọi API: http://localhost:8080/api/v1/orders/user/${userId}`);
+                const response = await fetch(`http://localhost:8080/api/v1/orders/user/${userId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) {
+                    const text = await response.text();
+                    console.error(`Lỗi API: ${response.status}`, text);
+                    alert(`Lỗi tải dữ liệu: ${response.status}`);
+                    return;
+                }
+
+                const orders = await response.json();
+                console.log('Dữ liệu orders:', orders);
+
+                const orderList = document.getElementById('order-list');
+                orderList.innerHTML = '';
+
+                orders.forEach(order => {
+                    const totalAmount = Number(order.totalAmount); // ép kiểu
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                            <td>${order.orderId}</td>
+                            <td>${totalAmount.toLocaleString('vi-VN')} ₫</td>
+                            <td>${order.status}</td>
+                            <td>${order.paymentStatus}</td>
+                            <td>${new Date(order.createdAt).toLocaleDateString('vi-VN')}</td>
+                        `;
+                    orderList.appendChild(row);
+                });
+            } catch (err) {
+                console.error('Lỗi fetch:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadOrders);
+    </script>
+}

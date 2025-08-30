@@ -1,0 +1,453 @@
+﻿@page "{id:int}"
+@using static WebFreshMart.Pages.ProductDetailModel
+@model WebFreshMart.Pages.ProductDetailModel
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    var userId = Request.Cookies["UserId"];
+    var sessionId = Request.Cookies["sessionId"];
+}
+
+<!-- Main Content -->
+<div id="content" class="site-content">
+    <!-- Breadcrumb -->
+    <div id="breadcrumb">
+        <div class="container">
+            <h2 class="title">@(Model.Product?.Name ?? "Chi tiết sản phẩm")</h2>
+            <ul class="breadcrumb">
+                <li><a href="/" title="Home">Home</a></li>
+                @if (Model.Product?.CategoryId != null && Model.Categories.FirstOrDefault(c => c.Id == Model.Product.CategoryId) is CategoryDto category)
+                {
+                    <li><a href="#" title="@category.Name">@category.Name</a></li>
+                }
+                <li><span>@(Model.Product?.Name ?? "Sản phẩm")</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div id="left-column" class="sidebar col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                <!-- Block - Product Categories -->
+                <div class="block product-categories">
+                    <h3 class="block-title">Categories</h3>
+                    <div class="block-content">
+                        @foreach (var parentCategory in Model.CategoryTree
+                        .Where(kvp => kvp.Key == 0)
+                        .SelectMany(kvp => kvp.Value)
+                        .Where(pc => Model.CategoryTree.ContainsKey(pc.Id)))
+                        {
+                            <div class="item">
+                                <span class="arrow collapsed" data-toggle="collapse" data-target="#category-@parentCategory.Id" aria-expanded="false" role="button">
+                                    <i class="zmdi zmdi-minus"></i>
+                                    <i class="zmdi zmdi-plus"></i>
+                                </span>
+                                <a class="category-title" asp-page="/Product" asp-route-categoryId="@parentCategory.Id">
+                                    @parentCategory.Name
+                                </a>
+                                <div class="sub-category collapse" id="category-@parentCategory.Id" aria-expanded="true" role="main">
+                                    @foreach (var subCategory in Model.CategoryTree[parentCategory.Id])
+                                    {
+                                        <div class="item">
+                                            <a asp-page="/Product" asp-route-categoryId="@subCategory.Id">
+                                                @subCategory.Name
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        @foreach (var categoryy in Model.CategoryTree
+                        .Where(kvp => kvp.Key == 0)
+                        .SelectMany(kvp => kvp.Value)
+                        .Where(c => !Model.CategoryTree.ContainsKey(c.Id)))
+                        {
+                            <div class="item">
+                                <a class="category-title" asp-page="/Product" asp-route-categoryId="@categoryy.Id">
+                                    @categoryy.Name
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Block - Products -->
+                <div class="block products-block layout-5">
+                    <h3 class="block-title">Best Seller</h3>
+                    <div class="block-content">
+                        @if (Model.Product != null)
+                        {
+                            <div class="product-item">
+                                <div class="row">
+                                    <div class="col-md-4 col-sm-12 col-xs-12 product-left">
+                                        <div class="product-image">
+                                            <a href="#">
+                                                <img class="img-responsive" src="@(Model.Product.ImageUrls?.Count > 0 ? "http://localhost:8080" + Model.Product.ImageUrls[0] : "/images/no-image.png")" alt="@Model.Product.Name">
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-sm-12 col-xs-12 product-right">
+                                        <div class="product-info">
+                                            <div class="product-title">
+                                                <a href="#">@Model.Product.Name</a>
+                                            </div>
+                                            <div class="product-rating">
+                                                <span>@(Model.Product.Rating?.ToString("F1") ?? "0.0")/5</span>
+                                                @{
+                                                    var rating = Model.Product.Rating ?? 0;
+                                                    var fullStars = (int)Math.Ceiling(rating);
+                                                    var emptyStars = 5 - fullStars;
+                                                }
+                                                @for (int i = 0; i < fullStars; i++)
+                                                {
+                                                    <div class="star on"></div>
+                                                }
+                                                @for (int i = 0; i < emptyStars; i++)
+                                                {
+                                                    <div class="star"></div>
+                                                }
+                                                <span class="review-count">(@(Model.Product.ReviewCount ?? 0) Reviews)</span>
+                                            </div>
+                                            <div class="product-price">
+                                                <span class="sale-price">@(Model.Product.Price.ToString("N0")) ₫</span>
+                                                @if (Model.Product.Price < Model.Product.SalePrice)
+                                                {
+                                                    <span class="base-price">@(Model.Product.SalePrice.ToString("N0")) ₫</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <!-- Thêm các mục best seller khác (tĩnh cho hiện tại) -->
+                        <div class="product-item">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-12 col-xs-12 product-left">
+                                    <div class="product-image">
+                                        <a href="product-detail-left-sidebar.html">
+                                            <img class="img-responsive" src="img/product/30.jpg" alt="Product Image">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-md-8 col-sm-12 col-xs-12 product-right">
+                                    <div class="product-info">
+                                        <div class="product-title">
+                                            <a href="product-detail-left-sidebar.html">Organic Strawberry Fruits</a>
+                                        </div>
+                                        <div class="product-rating">
+                                            <div class="star on"></div>
+                                            <div class="star on"></div>
+                                            <div class="star on"></div>
+                                            <div class="star on"></div>
+                                            <div class="star on"></div>
+                                            <span class="review-count">(3 Reviews)</span>
+                                        </div>
+                                        <div class="product-price">
+                                            <span class="sale-price">$75.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Tags -->
+                <div class="block tags product-tags">
+                    <h3 class="block-title">Product Tags</h3>
+                    <div class="block-content">
+                        <ul>
+                            @foreach (var tag in Model.Tags)
+                            {
+                                <li><a href="#" title="@tag.Name">@tag.Name</a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Content -->
+            <div id="center-column" class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+                <div class="product-detail">
+                    <div class="products-block layout-5">
+                        <div class="product-item">
+                            @if (Model.Product != null)
+                            {
+                                <div class="product-title">
+                                    @Model.Product.Name
+                                </div>
+                                <div class="row">
+                                    <div class="product-left col-md-5 col-sm-5 col-xs-12">
+                                        <div class="product-image horizontal">
+                                            <div class="main-image">
+                                                <img class="img-responsive" src="@(Model.Product.ImageUrls?.Count > 0 ? "http://localhost:8080" + Model.Product.ImageUrls[0] : "/images/no-image.png")" alt="@Model.Product.Name">
+                                            </div>
+                                            <div class="thumb-images owl-theme owl-carousel">
+                                                @if (Model.Product.ImageUrls != null)
+                                                {
+                                                    @foreach (var imageUrl in Model.Product.ImageUrls)
+                                                    {
+                                                        <img class="img-responsive" src="@($"http://localhost:8080{@imageUrl}")" alt="@Model.Product.Name">
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-right col-md-7 col-sm-7 col-xs-12">
+                                        <div class="product-info">
+                                            <div class="product-price">
+                                                <span class="sale-price">@(Model.Product.Price.ToString("N0")) ₫</span>
+                                                @if (Model.Product.Price < Model.Product.SalePrice)
+                                                {
+                                                    <span class="base-price">@(Model.Product.SalePrice.ToString("N0")) ₫</span>
+                                                }
+                                            </div>
+                                            <div class="product-stock">
+                                                <span class="availability">Availability :</span>
+                                                <i class="fa fa-check-square-o" aria-hidden="true"></i>
+                                                @(Model.Product.StockQuantity > 0 ? "Còn hàng" : "Hết hàng")
+                                            </div>
+                                            <div class="product-short-description">
+                                                @Html.Raw(Model.Product.Description ?? "Không có mô tả.")
+                                            </div>
+                                            <div class="product-add-to-cart border-bottom">
+                                                <div class="product-quantity">
+                                                    <span class="control-label">Số lượng :</span>
+                                                    <div class="qty">
+                                                        <div class="input-group">
+                                                            <input type="number" name="qty" id="qty" value="1" min="1" max="@(Model.Product.StockQuantity ?? 100)" required>
+                                                            <span class="adjust-qty">
+                                                                <span class="adjust-btn plus">+</span>
+                                                                <span class="adjust-btn minus">-</span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="product-buttons">
+                                                    <a class="add-to-cart" data-product-id="@Model.Product.ProductId"
+                                                       data-product-name="@Model.Product.Name"
+                                                       data-product-price="@Model.Product.Price">                                                        
+                                                        <i class="fa fa-shopping-basket" aria-hidden="true"></i>
+                                                        <span>Thêm vào giỏ</span>
+                                                    </a>
+                                                    <a class="add-wishlist" href="#">
+                                                        <i class="fa fa-heart" aria-hidden="true"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="product-share border-bottom">
+                                                <div class="item">
+                                                    <a href="#"><i class="zmdi zmdi-share" aria-hidden="true"></i><span class="text">Chia sẻ</span></a>
+                                                </div>
+                                                <div class="item">
+                                                    <a href="#"><i class="zmdi zmdi-email" aria-hidden="true"></i><span class="text">Gửi bạn bè</span></a>
+                                                </div>
+                                                <div class="item">
+                                                    <a href="#"><i class="zmdi zmdi-print" aria-hidden="true"></i><span class="text">In</span></a>
+                                                </div>
+                                            </div>
+                                            <div class="product-review border-bottom">
+                                                <div class="item">
+                                                    <div class="product-quantity">
+                                                        <span class="control-label">Đánh giá :</span>
+                                                        <div class="product-rating">
+                                                            @{
+                                                                var rating = Model.Product.Rating ?? 0;
+                                                                var fullStars = (int)Math.Ceiling(rating);
+                                                                var emptyStars = 5 - fullStars;
+                                                            }
+                                                            @for (int i = 0; i < fullStars; i++)
+                                                            {
+                                                                <div class="star on"></div>
+                                                            }
+                                                            @for (int i = 0; i < emptyStars; i++)
+                                                            {
+                                                                <div class="star"></div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="item">
+                                                    <a href="#"><i class="zmdi zmdi-comments" aria-hidden="true"></i><span class="text">Đọc đánh giá (@(Model.Product.ReviewCount ?? 0))</span></a>
+                                                </div>
+                                                <div class="item">
+                                                    <a href="#"><i class="zmdi zmdi-edit" aria-hidden="true"></i><span class="text">Viết đánh giá</span></a>
+                                                </div>
+                                            </div>
+                                            <div class="product-extra">
+                                                <div class="item">
+                                                    <span class="control-label">Mã sản phẩm :</span><span class="control-label">@(Model.Product.ProductId?.ToString() ?? "N/A")</span>
+                                                </div>
+                                                <div class="item">
+                                                    <span class="control-label">Danh mục :</span>
+                                                    @if (Model.Product.CategoryId != null && Model.Categories.FirstOrDefault(c => c.Id == Model.Product.CategoryId) is CategoryDto cat)
+                                                    {
+                                                        <a href="#" title="@cat.Name">@cat.Name</a>
+                                                    }
+                                                </div>
+                                                <div class="item">
+                                                    <span class="control-label">Thẻ :</span>
+                                                    <!-- Thêm logic thẻ nếu có từ API -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">Không tìm thấy sản phẩm.</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Products -->
+                <div class="products-block related-products">
+                    <div class="block-title">
+                        <h2 class="title">Sản phẩm <span>Liên quan</span></h2>
+                    </div>
+                    <div class="block-content">
+                        <div class="products owl-theme owl-carousel">
+                            <!-- Sản phẩm liên quan tĩnh (thay bằng dữ liệu động nếu có) -->
+                            <div class="product-item">
+                                <div class="product-image">
+                                    <a href="product-detail-left-sidebar.html">
+                                        <img src="img/product/4.jpg" alt="Product Image">
+                                    </a>
+                                </div>
+                                <div class="product-title">
+                                    <a href="product-detail-left-sidebar.html">Organic Strawberry Fruits</a>
+                                </div>
+                                <div class="product-rating">
+                                    <div class="star on"></div>
+                                    <div class="star on"></div>
+                                    <div class="star on"></div>
+                                    <div class="star on"></div>
+                                    <div class="star"></div>
+                                </div>
+                                <div class="product-price">
+                                    <span class="sale-price">$80.00</span>
+                                    <span class="base-price">$90.00</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a class="add-to-cart" href="#"><i class="fa fa-shopping-basket" aria-hidden="true"></i></a>
+                                    <a class="add-wishlist" href="#"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                    <a class="quickview" href="#"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                            <!-- Thêm các mục khác nếu cần -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).on("click", ".add-to-cart", function (e) {
+            e.preventDefault();
+            const userId = '@userId';
+            const sessionId = '@sessionId';
+            let productId = $(this).data("product-id");
+            let quantityInput = $("#qty");
+            let quantity = parseInt(quantityInput.val()) || 1;
+            console.log("👉 userId:", userId);
+            console.log("👉 sessionId:", sessionId);
+            console.log("👉 productId:", productId);
+            if (isNaN(quantity) || quantity < 1) {
+                alert("Vui lòng nhập số lượng hợp lệ lớn hơn 0.");
+                return;
+            }
+            if (quantity > parseInt(quantityInput.attr("max"))) {
+                alert("Số lượng vượt quá tồn kho.");
+                return;
+            }
+
+            $.ajax({
+                    url: "http://localhost:8080/api/v1/carts?userId=" + userId + "&sessionId=" + sessionId,
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    productId: productId,
+                    quantity: quantity
+                }),
+                success: function (res) {
+                    console.log("Cart updated:", res);
+
+                    // Sau khi thêm thành công -> gọi lại sync giỏ hàng
+                    $.ajax({
+                        url: "/cart/sync",
+                        type: "GET",
+                            success: function (res) {
+                                let cartObj = JSON.parse(res.data);
+                                let tbody = "";
+
+                                if (cartObj.items && cartObj.items.length > 0) {
+                                    $(".cart-count").text(cartObj.items.length);
+
+                                    cartObj.items.forEach(item => {
+                                        tbody += `
+                                    <tr>
+                                        <td class="product-image">
+                                            <a href="/ProductDetail/${item.productId}">
+                                                <img src="http://localhost:8080${item.imageUrl}" alt="${item.productName}">
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <div class="product-name">
+                                                <a href="/ProductDetail/${item.productId}">${item.productName}</a>
+                                            </div>
+                                            <div>${item.quantity} x <span class="product-price">${item.price.toLocaleString()}₫</span></div>
+                                        </td>
+                                        <td class="action"><a class="remove" href="#"><i class="fa fa-trash-o"></i></a></td>
+                                    </tr>`;
+                                    });
+
+                                    tbody += `
+                                <tr class="total">
+                                    <td>Tổng cộng:</td>
+                                    <td colspan="2">${cartObj.totalPrice.toLocaleString()}₫</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3">
+                                        <div class="cart-button">
+                                            <a class="btn btn-primary" href="/Cart">Xem giỏ hàng</a>
+                                            <a class="btn btn-primary" href="/Checkout">Thanh toán</a>
+                                        </div>
+                                    </td>
+                                </tr>`;
+                                } else {
+                                    tbody = "<tr><td colspan='3'>Giỏ hàng trống</td></tr>";
+                                }
+
+                                $("#cart-body").html(tbody);
+                            }
+                    });
+                },
+                error: function (err) {
+                    console.error("Lỗi thêm giỏ hàng", err);
+                }
+            });
+        });
+        // Điều chỉnh số lượng với nút plus và minus
+        $(".adjust-qty .plus").on("click", function () {
+            let qtyInput = $("#qty");
+            let currentVal = parseInt(qtyInput.val()) || 1;
+            let max = parseInt(qtyInput.attr("max"));
+            if (currentVal < max) {
+                qtyInput.val(currentVal + 1);
+            }
+        });
+
+        $(".adjust-qty .minus").on("click", function () {
+            let qtyInput = $("#qty");
+            let currentVal = parseInt(qtyInput.val()) || 1;
+            if (currentVal > 1) {
+                qtyInput.val(currentVal - 1);
+            }
+        });
+    </script>
+}

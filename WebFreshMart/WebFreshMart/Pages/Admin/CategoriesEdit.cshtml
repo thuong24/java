@@ -1,0 +1,70 @@
+﻿@page "{id:int}"
+@model WebFreshMart.Pages.Admin.CategoriesEditModel
+@{
+    ViewData["Title"] = "Sửa danh mục";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+<!-- ========== tab components start ========== -->
+<section class="tab-components">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a href="/Admin/Categories" class="btn btn-primary">Quay về</a>
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- ========== title-wrapper end ========== -->
+        <!-- ========== form-elements-wrapper start ========== -->
+        <div class="form-elements-wrapper">
+            <div class="row">
+                <div class="col-lg-12">
+                    <form method="post">
+                        <!-- input style start -->
+                        <div class="card-style mb-30">
+                            <h6 class="mb-25">Thông tin danh mục</h6>
+                            <div class="input-style-1">
+                                <label for="Name">Tên danh mục</label>
+                                <input type="text" asp-for="Category.Name" placeholder="Nhập tên danh mục" />
+                                <span asp-validation-for="Category.Name" class="text-danger"></span>
+                            </div>
+                            <div class="select-style-1">
+                                <label for="ParentId">Danh mục cha</label>
+                                <div class="select-position">
+                                    <select asp-for="Category.ParentId" class="form-control" asp-items="Model.ParentCategories">
+                                        <option value="">Không có danh mục cha</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="main-btn primary-btn-outline rounded-full btn-hover">Lưu</button>
+                            <!-- end input -->
+                        </div>
+                    </form>
+                    <!-- end card -->
+                    <!-- ======= input style end ======= -->
+
+                </div>
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- ========== form-elements-wrapper end ========== -->
+    </div>
+    <!-- end container -->
+</section>
+<!-- ========== tab components end ========== -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

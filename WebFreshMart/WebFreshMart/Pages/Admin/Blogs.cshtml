@@ -1,0 +1,131 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.BlogsModel
+@{
+    ViewData["Title"] = "Quản lý bài viết";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+<section class="section">
+    <div class="container-fluid">
+        <!-- Title wrapper -->
+        <div class="title-wrapper pt-30">
+        </div>
+
+        <!-- Success/Error messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- Add new blog button -->
+        <div class="mb-3">
+            <a href="/Admin/BlogsCreate" class="btn btn-primary">Thêm bài viết mới</a>
+        </div>
+
+        <!-- Blogs table -->
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card-style mb-30">
+                    <div class="table-responsive">
+                        <table class="table top-selling-table">
+                            <thead>
+                                <tr>
+                                    <th>
+										<h6 class="text-sm text-medium">Ảnh</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Tiêu đề</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Tác giả</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Ngày tạo</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium text-end">Hành động</h6>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var blog in Model.BlogPage.Blogs)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="product">
+                                                <div class="image">
+                                                    <img src="@(blog.ImageUrl != null
+                                                            ? "http://localhost:8080" + blog.ImageUrl
+                                                            : "/images/no-image.png")"
+                                                         alt="@blog.Title" />
+                                                </div>
+                                               
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="product">
+                                                <p class="text-sm">@blog.Title</p>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="product">
+                                                <p class="text-sm">@(blog.UserId.HasValue ? $"User {blog.UserId}" : "Không có")</p>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="product">
+                                                <p class="text-sm">@blog.CreatedAt.ToString("dd/MM/yyyy")</p>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="action justify-content-end">
+                                                <a href="/Admin/BlogsEdit/@blog.BlogId" class="text-gray me-2">
+                                                    <i class="lni lni-pencil"></i>
+                                                </a>
+                                                <form method="post" asp-page-handler="Delete" asp-route-id="@blog.BlogId" style="display:inline;">
+                                                    <input type="hidden" name="id" value="@blog.BlogId" />
+                                                    <button type="submit" class="text-danger border-0 bg-transparent" onclick="return confirm('Bạn có chắc muốn xóa bài viết này?');">
+                                                        <i class="lni lni-trash-can"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(Model.BlogPage.CurrentPage == 0 ? "disabled" : "")">
+                    <a class="page-link" href="/Admin/Blogs?page=@(Model.BlogPage.CurrentPage - 1)&size=@Model.BlogPage.PageSize" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                @for (int i = 0; i < Model.BlogPage.TotalPages; i++)
+                {
+                    <li class="page-item @(Model.BlogPage.CurrentPage == i ? "active" : "")">
+                        <a class="page-link" href="/Admin/Blogs?page=@i&size=@Model.BlogPage.PageSize">@(i + 1)</a>
+                    </li>
+                }
+                <li class="page-item @(Model.BlogPage.CurrentPage >= Model.BlogPage.TotalPages - 1 ? "disabled" : "")">
+                    <a class="page-link" href="/Admin/Blogs?page=@(Model.BlogPage.CurrentPage + 1)&size=@Model.BlogPage.PageSize" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</section>

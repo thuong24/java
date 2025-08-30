@@ -1,0 +1,254 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Quản lý người dùng";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+    var token = Request.Cookies["AuthToken"];
+}
+
+<!-- Thông báo thành công hoặc lỗi -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<!-- ========== section start ========== -->
+<section class="section">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            
+        </div>
+        <!-- ========== title-wrapper end ========== -->
+        <!-- Tìm kiếm -->
+        <div class="row mb-3">
+            <div class="col-lg-12">
+                <div class="card-style">
+                    <form id="searchForm" class="form-inline">
+                        <div class="input-group w-100">
+                            <input type="text" id="searchUsername" class="form-control" placeholder="Tìm kiếm theo tên người dùng..." />
+                            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bảng người dùng -->
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card-style mb-30">
+                    <div class="table-responsive">
+                        <table class="table top-selling-table">
+                            <thead>
+                                <tr>
+                                    <th><h6 class="text-sm text-medium">ID</h6></th>
+                                    <th><h6 class="text-sm text-medium">Tên người dùng</h6></th>
+                                    <th><h6 class="text-sm text-medium">Email</h6></th>
+                                    <th><h6 class="text-sm text-medium">Trạng thái</h6></th>
+                                    <th><h6 class="text-sm text-medium">Vai trò</h6></th>
+                                    <th class="text-end"><h6 class="text-sm text-medium">Hành động</h6></th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Dữ liệu sẽ được thêm bởi JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Phân trang -->
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            Hiển thị <span id="totalElements">0</span> người dùng (Tổng: <span id="totalPages">0</span> trang)
+                        </div>
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination" id="pagination">
+                                <!-- Các nút phân trang sẽ được thêm bởi JavaScript -->
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== section end ========== -->
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const token = '@token'; // Lấy token từ Razor
+            let currentPage = 0;
+            const pageSize = 10;
+            let sortField = 'id';
+            let sortDirection = 'asc';
+            let searchUsername = '';
+
+            // Kiểm tra token
+            if (!token) {
+                console.error('Không tìm thấy token JWT');
+                alert('Vui lòng đăng nhập để tiếp tục');
+                window.location.href = '/Login';
+                return;
+            }
+
+            // Hàm lấy dữ liệu người dùng từ API
+            function loadUsers(page, size, sort, direction, username) {
+                console.log(`Gọi API: page=${page}, size=${size}, sort=${sort},${direction}, username=${username}`);
+                let url = 'http://localhost:8080/api/v1/users?page=' + page + '&size=' + size + '&sort=' + sort + ',' + direction;
+                if (username) {
+                    url = 'http://localhost:8080/api/v1/users/search?username=' + encodeURIComponent(username) + '&page=' + page + '&size=' + size + '&sort=' + sort + ',' + direction;
+                }
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    },
+                    success: function (response) {
+                        console.log('Phản hồi API:', response);
+                        $('#userTableBody').empty();
+
+                        // Thêm dữ liệu vào bảng
+                        response.content.forEach(user => {
+                            const roles = user.roles ? user.roles.join(', ') : 'Không có vai trò';
+                            const status = user.enabled ? 'Kích hoạt' : 'Chưa kích hoạt';
+                            $('#userTableBody').append(`
+                                        <tr>
+                                            <td><p class="text-sm">${user.id}</p></td>
+                                            <td><p class="text-sm">${user.username}</p></td>
+                                            <td><p class="text-sm">${user.email}</p></td>
+                                            <td><p class="text-sm">${status}</p></td>
+                                            <td><p class="text-sm">${roles}</p></td>
+                                            <td class="text-end">
+                                                <div class="action justify-content-end">
+                                                    <button class="edit">
+                                                        <a href="/Admin/UsersEdit/${user.id}" class="text-gray">
+                                                            <i class="lni lni-pencil"></i>
+                                                        </a>
+                                                    </button>
+                                                    <button class="text-danger delete-btn" data-id="${user.id}" data-username="${user.username}">
+                                                        <i class="lni lni-trash-can"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `);
+                        });
+
+                        // Cập nhật thông tin phân trang
+                        $('#totalElements').text(response.numberOfElements);
+                        $('#totalPages').text(response.totalPages);
+
+                        // Cập nhật phân trang
+                        updatePagination(response);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Lỗi API:', { status, error, response: xhr.responseJSON });
+                        let errorMsg = 'Lỗi khi lấy dữ liệu người dùng';
+                        if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                            errorMsg = xhr.responseJSON.lỗi;
+                        }
+                        alert(errorMsg);
+                        if (xhr.status === 401 || xhr.status === 403) {
+                            console.error('Token không hợp lệ hoặc không có quyền');
+                            window.location.href = '/Login';
+                        }
+                    }
+                });
+            }
+
+            // Hàm xóa người dùng
+            function deleteUser(id, username) {
+                if (confirm(`Bạn có chắc muốn xóa người dùng ${username}?`)) {
+                    $.ajax({
+                        url: `http://localhost:8080/api/v1/users/${id}`,
+                        type: 'DELETE',
+                        headers: {
+                            'Authorization': 'Bearer ' + token
+                        },
+                        success: function () {
+                            console.log(`Xóa người dùng ${username} thành công`);
+                            alert('Xóa người dùng thành công');
+                            loadUsers(currentPage, pageSize, sortField, sortDirection, searchUsername);
+                        },
+                        error: function (xhr) {
+                            console.error('Lỗi khi xóa:', xhr.responseJSON);
+                            let errorMsg = 'Lỗi khi xóa người dùng';
+                            if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                                errorMsg = xhr.responseJSON.lỗi;
+                            }
+                            alert(errorMsg);
+                        }
+                    });
+                }
+            }
+
+            // Xử lý sự kiện xóa bằng event delegation
+            $('#userTableBody').on('click', '.delete-btn', function () {
+                const id = $(this).data('id');
+                const username = $(this).data('username');
+                deleteUser(id, username);
+            });
+
+            // Hàm cập nhật phân trang
+            function updatePagination(response) {
+                $('#pagination').empty();
+                const currentPage = response.number;
+                const totalPages = response.totalPages;
+
+                // Nút Previous
+                $('#pagination').append(`
+                            <li class="page-item ${currentPage === 0 ? 'disabled' : ''}">
+                                <a class="page-link" href="#" data-page="${currentPage - 1}">Trước</a>
+                            </li>
+                        `);
+
+                // Các nút số trang
+                for (let i = 0; i < totalPages; i++) {
+                    $('#pagination').append(`
+                                <li class="page-item ${i === currentPage ? 'active' : ''}">
+                                    <a class="page-link" href="#" data-page="${i}">${i + 1}</a>
+                                </li>
+                            `);
+                }
+
+                // Nút Next
+                $('#pagination').append(`
+                            <li class="page-item ${currentPage === totalPages - 1 ? 'disabled' : ''}">
+                                <a class="page-link" href="#" data-page="${currentPage + 1}">Sau</a>
+                            </li>
+                        `);
+
+                // Gắn sự kiện cho các nút phân trang
+                $('.page-link').on('click', function (e) {
+                    e.preventDefault();
+                    const page = $(this).data('page');
+                    if (page >= 0 && page < totalPages) {
+                        currentPage = page;
+                        loadUsers(currentPage, pageSize, sortField, sortDirection, searchUsername);
+                    }
+                });
+            }
+
+            // Xử lý tìm kiếm
+            $('#searchForm').on('submit', function (e) {
+                e.preventDefault();
+                searchUsername = $('#searchUsername').val();
+                currentPage = 0; // Reset về trang đầu khi tìm kiếm
+                loadUsers(currentPage, pageSize, sortField, sortDirection, searchUsername);
+            });
+
+            // Tải danh sách người dùng khi trang được load
+            loadUsers(currentPage, pageSize, sortField, sortDirection, searchUsername);
+        });
+    </script>
+}

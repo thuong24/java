@@ -1,0 +1,76 @@
+﻿@page
+@model WebFreshMart.Pages.LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<!-- Main Content -->
+<div id="content" class="site-content">
+    <!-- Breadcrumb -->
+    <div id="breadcrumb">
+        <div class="container">
+            <h2 class="title">Login</h2>
+            <ul class="breadcrumb">
+                <li><a href="/" title="Home">Home</a></li>
+                <li><span>Login</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="login-page">
+            <div class="login-form form">
+                <div class="block-title">
+                    <h2 class="title"><span>Đăng nhập</span></h2>
+                </div>
+
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Message"]</div>
+                }
+                @if (Model.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">@Model.ErrorMessage</div>
+                }
+
+                <form method="post">
+                    <div class="form-group">
+                        <label asp-for="Identifier">Tên đăng nhập</label>
+                        <input asp-for="Identifier" class="form-control" type="text" />
+                        <span asp-validation-for="Identifier" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password">Mật khẩu</label>
+                        <input asp-for="Password" class="form-control" type="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group text-center">
+                        <div class="link">
+                            <a asp-page="/ResetPasswordRequest">Quên mật khẩu?</a>
+                            <a asp-page="/Register">Đăng ký</a>
+                        </div>
+                    </div>
+
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                    </div>
+
+                    <div class="form-group text-center">
+                        <a href="http://localhost:8080/oauth2/authorization/google" class="btn btn-outline-danger btn-block">
+                            <i class="fa fa-google"></i> Đăng nhập với Google
+                        </a>
+                        <a href="" class="btn btn-outline-dark btn-block">
+                            <i class="fa fa-github"></i> Đăng nhập với GitHub
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,26 @@
+﻿@page
+@model WebFreshMart.Pages.AccessDeniedModel
+@{
+    ViewData["Title"] = "Truy cập bị từ chối";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<div id="content" class="site-content page-404">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 page-left">
+				<div class="image">
+					<img class="img-responsive" src="img/404-left.png" alt="Image 404">
+				</div>
+				<div class="title">Bạn không có quyền truy cập trang này.</div>
+				<a class="btn btn-primary" asp-page="/Index"><i class="fa fa-home" aria-hidden="true"></i><span>Quay về trang chủ</span></a>
+			</div>
+
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 page-right">
+				<div class="image">
+					<img class="img-responsive" src="img/404-right.jpg" alt="Image 404">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

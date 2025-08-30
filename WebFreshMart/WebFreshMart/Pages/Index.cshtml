@@ -1,0 +1,549 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+	var userId = Request.Cookies["UserId"];
+	var sessionId = Request.Cookies["sessionId"];
+}
+
+<!-- Main Content -->
+<div id="content" class="site-content">
+	<!-- Slideshow -->
+	<div class="section slideshow">
+		<div class="tiva-slideshow-wrapper">
+			<div id="tiva-slideshow" class="nivoSlider">
+				<a href="#">
+					<img class="img-responsive" src="img/slideshow/home1-slideshow-1.jpg" alt="Slideshow Image">
+				</a>
+				<a href="#">
+					<img class="img-responsive" src="img/slideshow/home1-slideshow-2.jpg" alt="Slideshow Image">
+				</a>
+				<a href="#">
+					<img class="img-responsive" src="img/slideshow/home1-slideshow-3.jpg" alt="Slideshow Image">
+				</a>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Intro -->
+	<div class="section intro">
+		<div class="container">
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<div class="intro-header">
+						<h3>Chào mừng đến với FreshMart</h3>
+						<p>Chúng tôi chuyên cung cấp rau củ quả tươi ngon, an toàn và giàu dinh dưỡng cho gia đình bạn. Cam kết sản phẩm hữu cơ chất lượng, giao hàng tận nơi nhanh chóng.</p>
+					</div>
+				</div>
+
+				<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+					<div class="intro-left">
+						<div class="intro-item">
+							<p><img src="img/intro-icon-1.png" alt="Hình ảnh giới thiệu"></p>
+							<h4>Luôn tươi mới</h4>
+							<p>Chúng tôi đảm bảo rau củ luôn được thu hoạch trong ngày và bảo quản đúng quy trình, giữ nguyên độ tươi ngon.</p>
+						</div>
+
+						<div class="intro-item">
+							<p><img src="img/intro-icon-3.png" alt="Hình ảnh giới thiệu"></p>
+							<h4>Siêu dinh dưỡng</h4>
+							<p>Sản phẩm hữu cơ giàu vitamin, khoáng chất – tốt cho sức khỏe mọi lứa tuổi trong gia đình.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+					<div class="effect">
+						<a href="#">
+							<img class="img-responsive" src="img/intro-1.png" alt="Hình ảnh giới thiệu">
+						</a>
+					</div>
+				</div>
+
+				<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+					<div class="intro-right">
+						<div class="intro-item">
+							<p><img src="img/intro-icon-2.png" alt="Hình ảnh giới thiệu"></p>
+							<h4>100% thiên nhiên</h4>
+							<p>Không hóa chất, không chất bảo quản – đảm bảo an toàn tuyệt đối cho sức khỏe người tiêu dùng.</p>
+						</div>
+
+						<div class="intro-item">
+							<p><img src="img/intro-icon-4.png" alt="Hình ảnh giới thiệu"></p>
+							<h4>Chất lượng cao cấp</h4>
+							<p>Chúng tôi chọn lọc kỹ lưỡng từng sản phẩm để mang đến trải nghiệm mua sắm tốt nhất cho bạn.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Product - Best Sellers -->
+	<div class="section products-block product-tab nav-color show-hover nav-round best-sellers">
+		<div class="block-title">
+			<h2 class="title">Sản Phẩm <span>Khuyến mãi</span></h2>
+			<div class="sub-title">Những sản phẩm được nhiều khách hàng tin dùng và lựa chọn</div>
+		</div>
+
+		<div class="block-content">
+
+			<!-- Tab Content -->
+			<div class="tab-content">
+				<!-- All Products -->
+				<div role="tabpanel" class="tab-pane fade in active" id="all-products">
+					<div class="products owl-theme owl-carousel">
+						@foreach (var product in Model.Products)
+						{
+							<div class="product-item">
+								<div class="product-image">
+									<a href="/ProductDetail/@product.ProductId">
+										<img src="@(product.ImageUrls != null && product.ImageUrls.Count > 0
+															? "http://localhost:8080" + product.ImageUrls[0]
+															: "/images/no-image.png")" alt="Product Image">
+									</a>
+								</div>
+
+								<div class="product-title">
+									<a href="product-detail-left-sidebar.html">
+										@product.Name
+									</a>
+								</div>
+
+								<div class="product-rating">
+									<span>@(product.Rating?.ToString("F1") ?? "0.0")/5</span>
+									@{
+										var rating = product.Rating ?? 0;
+										var fullStars = (int)Math.Ceiling(rating);
+										var emptyStars = 5 - fullStars;
+									}
+									@for (int i = 0; i < fullStars; i++)
+									{
+										<div class="star on"></div>
+									}
+									@for (int i = 0; i < emptyStars; i++)
+									{
+										<div class="star"></div>
+									}
+								</div>
+
+								<div class="product-price">
+									<span class="sale-price">@(product.Price.ToString("N0")) ₫</span>
+									@if (product.Price < product.SalePrice)
+									{
+										<span class="base-price">@(product.SalePrice.ToString("N0")) ₫</span>
+									}
+								</div>
+
+								<div class="product-buttons">
+									<a class="add-to-cart"
+									   data-product-id="@product.ProductId"
+									   data-product-name="@product.Name"
+									   data-product-price="@product.Price">
+										<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+									</a>
+
+									<a class="add-wishlist" href="#">
+										<i class="fa fa-heart" aria-hidden="true"></i>
+									</a>
+
+									<a class="quickview" href="#">
+										<i class="fa fa-eye" aria-hidden="true"></i>
+									</a>
+								</div>
+							</div>
+						}
+					</div>
+				</div>
+			
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Banners -->
+	<div class="section banners-block">
+		<div class="row margin-0">
+			<div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 padding-0">
+				<div class="banner-item effect">
+					<a href="#">
+						<img class="img-responsive" src="img/banner/home1-banner-1.png" alt="Banner 1">
+					</a>
+				</div>
+			</div>
+			<div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 padding-0">
+				<div class="banner-item effect">
+					<a href="#">
+						<img class="img-responsive" src="img/banner/home1-banner-2.png" alt="Banner 2">
+					</a>
+				</div>
+			</div>
+			<div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 padding-0">
+				<div class="banner-item effect">
+					<a href="#">
+						<img class="img-responsive" src="img/banner/home1-banner-3.png" alt="Banner 3">
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Product - New Arrivals -->
+	<div class="section products-block new-arrivals layout-3">
+		<div class="block-title">
+		<div class="sub-title">Khám Phá Sản Phẩm Của Chúng Tôi</div>
+		<h2 class="title">Sản phẩm <span>Mới</span></h2>
+	</div>
+
+		<div class="block-content">
+			<div class="container">
+				<div class="products owl-theme owl-carousel">
+					@{
+						// Nhóm sản phẩm thành các nhóm 3 sản phẩm
+						var productNew = Model.ProductsNew.ToList();
+						for (int i = 0; i < productNew.Count; i += 3)
+						{
+							<div class="item">
+								@for (int j = i; j < i + 3 && j < productNew.Count; j++)
+								{
+									var product = productNew[j];
+									<div class="product-item">
+										<div class="product-image">
+											<a href="/ProductDetail/@product.ProductId">
+												<img src="@(product.ImageUrls != null && product.ImageUrls.Count > 0
+															? "http://localhost:8080" + product.ImageUrls[0]
+															: "/images/no-image.png")" alt="Product Image">
+											</a>
+										</div>
+
+										<div class="product-info">
+											<div class="product-title">
+												<a href="product-detail-left-sidebar.html">
+													@product.Name
+												</a>
+											</div>
+
+											<div class="product-rating">
+												@if (product.Rating != null)
+												{
+													for (int k = 1; k <= 5; k++)
+													{
+														<div class="star @(k <= product.Rating ? "on" : "")"></div>
+													}
+												}
+												else
+												{
+													for (int k = 1; k <= 5; k++)
+													{
+														<div class="star"></div>
+													}
+												}
+											</div>
+
+											<div class="product-price">
+												<span class="sale-price">@(product.Price.ToString("N0")) ₫</span>
+												@if (product.Price < product.SalePrice)
+												{
+													<span class="base-price">@(product.SalePrice.ToString("N0")) ₫</span>
+												}
+											</div>
+
+											<div class="product-buttons">
+												<a class="add-to-cart"
+												   data-product-id="@product.ProductId"
+												   data-product-name="@product.Name"
+												   data-product-price="@product.Price">
+													<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+												</a>
+
+												<a class="add-wishlist" href="#">
+													<i class="fa fa-heart" aria-hidden="true"></i>
+												</a>
+
+												<a class="quickview" href="#">
+													<i class="fa fa-eye" aria-hidden="true"></i>
+												</a>
+											</div>
+										</div>
+									</div>
+
+									
+								}
+							</div>
+						}
+					}
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Testimonial -->
+	<div class="section testimonial">
+		<div class="container">
+			<div class="row">
+				<div class="testimonial-wrap owl-theme owl-carousel">
+					<div class="item">
+						<div class="image"><img src="img/testimonial-1.png" alt=""></div>
+						<div class="content"><i class="fa fa-quote-left" aria-hidden="true"></i> Proin gravida nibh vel velit auctor aliquet. Aenean sollicudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vultate cursus a sit amet mauris. Proin gravida nibh vel velit .”</div>
+						<div class="name">WILLIAM JAMES</div>
+						<div class="job">Hairstyle</div>
+					</div>
+
+					<div class="item">
+						<div class="image"><img src="img/testimonial-2.png" alt=""></div>
+						<div class="content"><i class="fa fa-quote-left" aria-hidden="true"></i> Proin gravida nibh vel velit auctor aliquet. Aenean sollicudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vultate cursus a sit amet mauris. Proin gravida nibh vel velit .”</div>
+						<div class="name">WILLIAM JAMES</div>
+						<div class="job">Hairstyle</div>
+					</div>
+
+					<div class="item">
+						<div class="image"><img src="img/testimonial-3.png" alt=""></div>
+						<div class="content"><i class="fa fa-quote-left" aria-hidden="true"></i> Proin gravida nibh vel velit auctor aliquet. Aenean sollicudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vultate cursus a sit amet mauris. Proin gravida nibh vel velit .”</div>
+						<div class="name">WILLIAM JAMES</div>
+						<div class="job">Hairstyle</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Product - Category -->
+	<div class="section product-category">
+		<div class="block-title">
+			<div class="sub-title">Discover Our Products</div>
+			<h2 class="title">Shop By <span>Cagegories</span></h2>
+		</div>
+
+		<div class="block-content">
+			<div class="container">
+				<div class="categories owl-theme owl-carousel">
+					<div class="item">
+						<img src="img/product/category-1.jpg" alt="Category 1">
+						<div class="title">Fruits</div>
+						<div class="category-products">
+							<ul>
+								<li><a href="#">Orange</a></li>
+								<li><a href="#">Apples & Bananas</a></li>
+								<li><a href="#">Strawberry</a></li>
+								<li><a href="#">Pomegranate</a></li>
+								<li><a href="#" class="color">View All</a></li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="item">
+						<img src="img/product/category-2.jpg" alt="Category 2">
+						<div class="title">Vegetable</div>
+						<div class="category-products">
+							<ul>
+								<li><a href="#">Beans & Brinjals</a></li>
+								<li><a href="#">Broccoli & Cauliflower</a></li>
+								<li><a href="#">Chilies, Garlic & Ginger</a></li>
+								<li><a href="#">Root Vegetables</a></li>
+								<li><a href="#" class="color">View All</a></li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="item">
+						<img src="img/product/category-3.jpg" alt="Category 3">
+						<div class="title">Juices</div>
+						<div class="category-products">
+							<ul>
+								<li><a href="#">Orange Juices</a></li>
+								<li><a href="#">Apple Juices</a></li>
+								<li><a href="#">Strawberry Juices</a></li>
+								<li><a href="#">Pomegranate Juices</a></li>
+								<li><a href="#" class="color">View All</a></li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="item">
+						<img src="img/product/category-4.jpg" alt="Category 4">
+						<div class="title">Tea And Coffee</div>
+						<div class="category-products">
+							<ul>
+								<li><a href="#">Organic Tea</a></li>
+								<li><a href="#">Masala Teas</a></li>
+								<li><a href="#">Flavored Tea</a></li>
+								<li><a href="#">Coffee</a></li>
+								<li><a href="#" class="color">View All</a></li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="item">
+						<img src="img/product/category-5.jpg" alt="Category 5">
+						<div class="title">Bread</div>
+						<div class="category-products">
+							<ul>
+								<li><a href="#">Soda & rye</a></li>
+								<li><a href="#">Wholemeal & brown</a></li>
+								<li><a href="#">Small loaves</a></li>
+								<li><a href="#">Seeded & grains</a></li>
+								<li><a href="#" class="color">View All</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Partners -->
+	<div class="section partners">
+		<div class="block-content">
+			<div class="container">
+				<div class="partners-wrap owl-theme owl-carousel">
+					<a href="#"><img src="img/partner-1.jpg" alt="Partner 1"></a>
+					<a href="#"><img src="img/partner-2.jpg" alt="Partner 2"></a>
+					<a href="#"><img src="img/partner-3.jpg" alt="Partner 3"></a>
+					<a href="#"><img src="img/partner-4.jpg" alt="Partner 4"></a>
+					<a href="#"><img src="img/partner-5.jpg" alt="Partner 5"></a>
+					<a href="#"><img src="img/partner-6.jpg" alt="Partner 6"></a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Latest News -->
+	<div class="section latest-news">
+		<div class="block-title">
+			<div class="sub-title">From Our Blog</div>
+			<h2 class="title">Latest <span>News</span></h2>
+		</div>
+
+		<div class="block-content">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+						<div class="blog-item">
+							<div class="blog-image">
+								<a href="blog-detail.html" class="zoom-effect">
+									<img src="img/blog/blog-1.jpg" alt="Blog Image">
+								</a>
+							</div>
+							<div class="blog-info">
+								<div class="blog-time">
+									<span><i class="zmdi zmdi-comments"></i>13 comment</span>
+									<span><i class="zmdi zmdi-calendar-note"></i>20 APRIl 2017</span>
+								</div>
+								<div class="blog-title"><a href="blog-detail.html">5 Best fruits to make you fresh and healthy</a></div>
+								<div class="blog-desc">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy...</div>
+								<div class="readmore"><a href="blog-detail.html">Read more</a></div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+						<div class="blog-item">
+							<div class="blog-image">
+								<a href="blog-detail.html" class="zoom-effect">
+									<img src="img/blog/blog-2.jpg" alt="Blog Image">
+								</a>
+							</div>
+							<div class="blog-info">
+								<div class="blog-time">
+									<span><i class="zmdi zmdi-comments"></i>13 comment</span>
+									<span><i class="zmdi zmdi-calendar-note"></i>20 APRIl 2017</span>
+								</div>
+								<div class="blog-title"><a href="blog-detail.html">5 Best fruits to make you fresh and healthy</a></div>
+								<div class="blog-desc">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy...</div>
+								<div class="readmore"><a href="blog-detail.html">Read more</a></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+@section Scripts {
+	<script>
+		$(document).on("click", ".add-to-cart", function (e) {
+			e.preventDefault();
+			const userId = '@userId';
+			const sessionId = '@sessionId';
+			let productId = $(this).data("product-id");
+			let quantity = 1; // mặc định 1, bạn có thể cho người dùng chọn
+			console.log("👉 userId:", userId);
+			console.log("👉 sessionId:", sessionId);
+			console.log("👉 productId:", productId);
+
+
+			$.ajax({
+					url: "http://localhost:8080/api/v1/carts?userId=" + userId + "&sessionId=" + sessionId,
+				type: "POST",
+				contentType: "application/json",
+				data: JSON.stringify({
+					productId: productId,
+					quantity: quantity
+				}),
+				success: function (res) {
+					console.log("Cart updated:", res);
+
+					// Sau khi thêm thành công -> gọi lại sync giỏ hàng
+					$.ajax({
+						url: "/cart/sync",
+						type: "GET",
+							success: function (res) {
+								let cartObj = JSON.parse(res.data);
+								let tbody = "";
+
+								if (cartObj.items && cartObj.items.length > 0) {
+									$(".cart-count").text(cartObj.items.length);
+
+									cartObj.items.forEach(item => {
+										tbody += `
+									<tr>
+										<td class="product-image">
+											<a href="/ProductDetail/${item.productId}">
+												<img src="http://localhost:8080${item.imageUrl}" alt="${item.productName}">
+											</a>
+										</td>
+										<td>
+											<div class="product-name">
+												<a href="/ProductDetail/${item.productId}">${item.productName}</a>
+											</div>
+											<div>${item.quantity} x <span class="product-price">${item.price.toLocaleString()}₫</span></div>
+										</td>
+										<td class="action"><a class="remove" href="#"><i class="fa fa-trash-o"></i></a></td>
+									</tr>`;
+									});
+
+									tbody += `
+								<tr class="total">
+									<td>Tổng cộng:</td>
+									<td colspan="2">${cartObj.totalPrice.toLocaleString()}₫</td>
+								</tr>
+								<tr>
+									<td colspan="3">
+										<div class="cart-button">
+											<a class="btn btn-primary" href="/Cart">Xem giỏ hàng</a>
+											<a class="btn btn-primary" href="/Checkout">Thanh toán</a>
+										</div>
+									</td>
+								</tr>`;
+								} else {
+									tbody = "<tr><td colspan='3'>Giỏ hàng trống</td></tr>";
+								}
+
+								$("#cart-body").html(tbody);
+							}
+					});
+				},
+				error: function (err) {
+					console.error("Lỗi thêm giỏ hàng", err);
+				}
+			});
+		});
+	</script>
+}

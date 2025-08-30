@@ -1,0 +1,281 @@
+﻿@page "{id:long}"
+@model WebFreshMart.Pages.Admin.UsersEditModel
+@{
+    ViewData["Title"] = "Chỉnh sửa người dùng";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+    var token = Request.Cookies["AuthToken"];
+}
+
+<!-- Thông báo thành công hoặc lỗi -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<!-- ========== section start ========== -->
+<section class="section">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2>Chỉnh sửa người dùng</h2>
+                </div>
+                <div class="col-md-6">
+                    <div class="breadcrumb-wrapper">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a href="/Admin/Index">Dashboard</a>
+                                </li>
+                                <li class="breadcrumb-item">
+                                    <a href="/Admin/Users">Người dùng</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    Chỉnh sửa
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ========== title-wrapper end ========== -->
+        <!-- Form chỉnh sửa người dùng -->
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card-style mb-30">
+                    <h6 class="mb-25">Thông tin người dùng</h6>
+                    <form id="editUserForm">
+                        <input type="hidden" id="userId" value="@Model.UserId" />
+                        <div class="form-group mb-3">
+                            <label for="username" class="form-label">Tên người dùng</label>
+                            <input type="text" class="form-control" id="username" required />
+                            <div class="invalid-feedback">Tên người dùng là bắt buộc</div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required />
+                            <div class="invalid-feedback">Email không hợp lệ</div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="password" class="form-label">Mật khẩu mới (để trống nếu không đổi)</label>
+                            <input type="password" class="form-control" id="password" />
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Trạng thái</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="enabled" />
+                                <label class="form-check-label" for="enabled">Kích hoạt</label>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Vai trò</label>
+                            <div id="rolesList">
+                                <!-- Checkbox vai trò sẽ được thêm bởi JavaScript -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                            <a href="/Admin/Users" class="btn btn-secondary">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== section end ========== -->
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const token = '@token';
+            const userId = '@Model.UserId';
+
+            // Xác thực client-side
+            function validateForm() {
+                let isValid = true;
+                const username = $('#username').val().trim();
+                const email = $('#email').val().trim();
+
+                if (!username) {
+                    $('#username').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#username').removeClass('is-invalid');
+                }
+
+                const emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+                if (!email || !emailRegex.test(email)) {
+                    $('#email').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#email').removeClass('is-invalid');
+                }
+
+                return isValid;
+            }
+
+            // Lấy danh sách vai trò có sẵn
+            function loadAvailableRoles() {
+                $.ajax({
+                    url: 'http://localhost:8080/api/v1/roles',
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function (roles) {
+                        console.log('Danh sách vai trò:', roles);
+                        $('#rolesList').empty();
+                        roles.forEach(role => {
+                            $('#rolesList').append(`
+                                <div class="form-check">
+                                    <input class="form-check-input role-checkbox" type="checkbox" value="${role.name}" id="role-${role.name}" />
+                                    <label class="form-check-label" for="role-${role.name}">${role.name}</label>
+                                </div>
+                            `);
+                        });
+                        loadUserData();
+                    },
+                    error: function (xhr) {
+                        console.error('Lỗi khi lấy danh sách vai trò:', xhr.responseJSON);
+                        let errorMsg = 'Lỗi khi lấy danh sách vai trò';
+                        if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                            errorMsg = xhr.responseJSON.lỗi;
+                        }
+                        alert(errorMsg);
+                    }
+                });
+            }
+
+            // Lấy thông tin người dùng
+            function loadUserData() {
+                $.ajax({
+                    url: `http://localhost:8080/api/v1/users/${userId}`,
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function (user) {
+                        console.log('Thông tin người dùng:', user);
+                        $('#username').val(user.username);
+                        $('#email').val(user.email);
+                        $('#enabled').prop('checked', user.enabled);
+                        user.roles.forEach(role => {
+                            $(`#role-${role}`).prop('checked', true);
+                        });
+                    },
+                    error: function (xhr) {
+                        console.error('Lỗi khi lấy thông tin người dùng:', xhr.responseJSON);
+                        let errorMsg = 'Lỗi khi lấy thông tin người dùng';
+                        if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                            errorMsg = xhr.responseJSON.lỗi;
+                        }
+                        alert(errorMsg);
+                        window.location.href = '/Admin/Users';
+                    }
+                });
+            }
+
+            // Xử lý submit form
+            $('#editUserForm').on('submit', function (e) {
+                e.preventDefault();
+
+                if (!validateForm()) {
+                    return;
+                }
+
+                const userData = {
+                    username: $('#username').val().trim(),
+                    email: $('#email').val().trim(),
+                    password: $('#password').val().trim(),
+                    enabled: $('#enabled').prop('checked'),
+                    roles: $('.role-checkbox:checked').map(function () { return $(this).val(); }).get()
+                };
+                console.log('Dữ liệu gửi đi:', userData);
+
+                $.ajax({
+                    url: `http://localhost:8080/api/v1/users/${userId}`,
+                    type: 'PUT',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    contentType: 'application/json',
+                    data: JSON.stringify(userData),
+                    success: function () {
+                        console.log('Cập nhật người dùng thành công');
+                        updateUserRoles(userData.roles);
+                    },
+                    error: function (xhr) {
+                        console.error('Lỗi khi cập nhật người dùng:', xhr.responseJSON);
+                        let errorMsg = 'Lỗi khi cập nhật người dùng';
+                        if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                            errorMsg = xhr.responseJSON.lỗi;
+                        }
+                        alert(errorMsg);
+                    }
+                });
+            });
+
+            // Cập nhật vai trò người dùng
+            function updateUserRoles(newRoles) {
+                $.ajax({
+                    url: `http://localhost:8080/api/v1/users/${userId}`,
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function (user) {
+                        const currentRoles = user.roles;
+                        const rolesToAdd = newRoles.filter(role => !currentRoles.includes(role));
+                        const rolesToRemove = currentRoles.filter(role => !newRoles.includes(role));
+                        console.log('Vai trò cần thêm:', rolesToAdd);
+                        console.log('Vai trò cần xóa:', rolesToRemove);
+
+                        const addRolePromises = rolesToAdd.map(role => {
+                            return $.ajax({
+                                url: `http://localhost:8080/api/v1/users/${userId}/roles?roleName=${encodeURIComponent(role)}`,
+                                type: 'POST',
+                                headers: { 'Authorization': 'Bearer ' + token }
+                            }).promise();
+                        });
+
+                        const removeRolePromises = rolesToRemove.map(role => {
+                            return $.ajax({
+                                url: `http://localhost:8080/api/v1/users/${userId}/roles?roleName=${encodeURIComponent(role)}`,
+                                type: 'DELETE',
+                                headers: { 'Authorization': 'Bearer ' + token }
+                            }).promise();
+                        });
+
+                        Promise.all([...addRolePromises, ...removeRolePromises])
+                            .then(() => {
+                                console.log('Cập nhật vai trò thành công');
+                                window.location.href = '/Admin/Users?success=Cập nhật người dùng thành công';
+                            })
+                            .catch(xhr => {
+                                console.error('Lỗi khi cập nhật vai trò:', xhr.responseJSON);
+                                let errorMsg = 'Lỗi khi cập nhật vai trò';
+                                if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                                    errorMsg = xhr.responseJSON.lỗi;
+                                }
+                                alert(errorMsg);
+                            });
+                    },
+                    error: function (xhr) {
+                        console.error('Lỗi khi lấy thông tin vai trò hiện tại:', xhr.responseJSON);
+                        let errorMsg = 'Lỗi khi lấy thông tin vai trò hiện tại';
+                        if (xhr.responseJSON && xhr.responseJSON.lỗi) {
+                            errorMsg = xhr.responseJSON.lỗi;
+                        }
+                        alert(errorMsg);
+                    }
+                });
+            }
+
+            // Tải dữ liệu khi trang được load
+            loadAvailableRoles();
+        });
+    </script>
+}

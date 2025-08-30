@@ -1,0 +1,81 @@
+﻿@page "{id:int}"
+@model WebFreshMart.Pages.Admin.BlogsEditModel
+@{
+    ViewData["Title"] = "Chỉnh sửa bài viết";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+
+<section class="tab-components">
+    <div class="container-fluid">
+        <!-- Title wrapper -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a href="/Admin/Blogs" class="btn btn-primary">Quay về</a>
+            </div>
+        </div>
+
+        <!-- Success/Error messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- Form -->
+        <div class="form-elements-wrapper">
+            <form method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card-style mb-30">
+                            <h6 class="mb-25">Thông tin bài viết</h6>
+
+                            <!-- Title -->
+                            <div class="input-style-1">
+                                <label>Tiêu đề</label>
+                                <input asp-for="Blog.Title" type="text" class="form-control" placeholder="Nhập tiêu đề bài viết" required />
+                                <span asp-validation-for="Blog.Title" class="text-danger"></span>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="input-style-2">
+                                <label>Nội dung</label>
+                                <textarea asp-for="Blog.Content" class="form-control" rows="5" placeholder="Nhập nội dung bài viết" required></textarea>
+                                <span asp-validation-for="Blog.Content" class="text-danger"></span>
+                            </div>
+
+                            <!-- Current Image -->
+                            @if (!string.IsNullOrEmpty(Model.Blog.ImageUrl))
+                            {
+                                <div class="input-style-4">
+                                    <label>Ảnh hiện tại</label>
+                                    <img src="@Model.Blog.ImageUrl" alt="Current Blog Image" class="img-fluid" style="max-width: 200px;" />
+                                </div>
+                            }
+
+                            <!-- New Image -->
+                            <div class="input-style-4">
+                                <label>Ảnh mới (nếu muốn thay đổi)</label>
+                                <input type="file" name="image" class="form-control" accept="image/*" />
+                                <span asp-validation-for="Image" class="text-danger"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="main-btn primary-btn btn-hover">Cập nhật</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

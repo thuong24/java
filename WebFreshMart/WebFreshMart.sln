@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebFreshMart", "WebFreshMart\WebFreshMart.csproj", "{084071DD-2B23-44DA-972B-6FA7118EAB55}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{084071DD-2B23-44DA-972B-6FA7118EAB55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{084071DD-2B23-44DA-972B-6FA7118EAB55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{084071DD-2B23-44DA-972B-6FA7118EAB55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{084071DD-2B23-44DA-972B-6FA7118EAB55}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {23E9958E-45BE-4E8F-989D-F49914A870F3}
+	EndGlobalSection
+EndGlobal

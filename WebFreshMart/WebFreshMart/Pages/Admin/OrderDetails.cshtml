@@ -1,0 +1,116 @@
+﻿@page 
+@model WebFreshMart.Pages.Admin.OrderDetailsModel
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+<!-- ========== section start ========== -->
+<section class="section">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            <h2>Chi tiết đơn hàng #@Model.Order?.OrderId</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card-style mb-30">
+                    @if (Model.Order != null)
+                    {
+                        <div class="mb-4">
+                            <h4>Thông tin đơn hàng</h4>
+                            <p><strong>ID:</strong> @Model.Order.OrderId</p>
+                            <p><strong>Người dùng ID:</strong> @(Model.Order.UserId?.ToString() ?? "N/A")</p>
+                            <p><strong>Phương thức thanh toán:</strong> @Model.Order.Method</p>
+                            <p><strong>Ngày tạo:</strong> @(Model.Order.CreatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</p>
+                            <p><strong>Ngày giao hàng:</strong> @(Model.Order.DeliveredAt?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa giao")</p>
+                            <p><strong>Tổng tiền:</strong> @Model.Order.TotalAmount.ToString("N0") ₫</p>
+                            <p><strong>Trạng thái:</strong> @Model.Order.Status</p>
+                            <p><strong>Trạng thái thanh toán:</strong> @Model.Order.PaymentStatus</p>
+                            <p><strong>Địa chỉ giao hàng:</strong> @(Model.Order.ShippingAddress ?? "N/A")</p>
+                            <p><strong>Ghi chú:</strong> @(Model.Order.OrderNotes ?? "N/A")</p>
+                        </div>
+
+                        <h4>Cập nhật trạng thái đơn hàng</h4>
+                        <form asp-page-handler="UpdateStatus" method="post">
+                            <input type="hidden" name="id" value="@Model.Order.OrderId" />
+                            <div class="form-group">
+                                <label for="status">Trạng thái:</label>
+                                <select name="status" class="form-control">
+                                    <option value="Pending" selected="@(Model.Order.Status == "Pending")">Chờ xử lý</option>
+                                    <option value="Processing" selected="@(Model.Order.Status == "Processing")">Đang xử lý</option>
+                                    <option value="Completed" selected="@(Model.Order.Status == "Completed")">Hoàn tất</option>
+                                    <option value="Delivered" selected="@(Model.Order.Status == "Delivered")">Đã giao</option>
+                                    <option value="Cancelled" selected="@(Model.Order.Status == "Cancelled")">Đã hủy</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-2">Cập nhật trạng thái</button>
+                        </form>
+
+                        <h4>Danh sách sản phẩm</h4>
+                        <div class="table-responsive">
+                            <table class="table top-selling-table">
+                                <thead>
+                                    <tr>
+                                        <th><h6 class="text-sm text-medium">ID sản phẩm</h6></th>
+                                        <th><h6 class="text-sm text-medium">Số lượng</h6></th>
+                                        <th><h6 class="text-sm text-medium">Đơn giá</h6></th>
+                                        <th><h6 class="text-sm text-medium">Tổng</h6></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Order.OrderItems != null && Model.Order.OrderItems.Any())
+                                    {
+                                        @foreach (var item in Model.Order.OrderItems)
+                                        {
+                                            <tr>
+                                                <td><p class="text-sm">@item.ProductId</p></td>
+                                                <td><p class="text-sm">@item.Quantity</p></td>
+                                                <td><p class="text-sm">@item.UnitPrice.ToString("N0") ₫</p></td>
+                                                <td><p class="text-sm">@((item.Quantity * item.UnitPrice).ToString("N0")) ₫</p></td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="4" class="text-center">Không có sản phẩm nào trong đơn hàng.</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-danger">Không tìm thấy đơn hàng.</p>
+                    }
+                    <a class="btn btn-primary mt-3" asp-page="/Admin/Orders">Quay lại danh sách đơn hàng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.arrow').on('click', function () {
+                $(this).toggleClass('collapsed');
+                var target = $(this).data('target');
+                $(target).collapse('toggle');
+            });
+        });
+    </script>
+}

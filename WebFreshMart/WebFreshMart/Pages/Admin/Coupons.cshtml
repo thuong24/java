@@ -1,0 +1,165 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.CouponsModel
+@{
+    ViewData["Title"] = "Quản lý mã giảm giá";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+    var token = Request.Cookies["AuthToken"];
+}
+
+<section class="tab-components">
+    <div class="container-fluid">
+        <!-- Title wrapper -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a asp-page="/Admin/CouponsCreate" class="btn btn-primary">Tạo mã giảm giá mới</a>
+                <a href="#" id="generateCouponsBtn" class="btn btn-success">Tạo mã tự động</a>
+            </div>
+        </div>
+
+        <!-- Success/Error messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- Coupons Table -->
+        <div class="card-style mb-30">
+            <div class="table-responsive">
+                <table class="table top-products">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Mã</th>
+                            <th>Tỷ lệ giảm giá (%)</th>
+                            <th>Đơn hàng tối thiểu</th>
+                            <th>Giảm tối đa</th>
+                            <th>Ngày hết hạn</th>
+                            <th>Số lượt tối đa</th>
+                            <th>Số lượt đã dùng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Coupons != null && Model.Coupons.Any())
+                        {
+                            @foreach (var coupon in Model.Coupons)
+                            {
+                                <tr>
+                                    <td>@coupon.Id</td>
+                                    <td>@coupon.Code</td>
+                                    <td>@coupon.DiscountPercentage</td>
+                                    <td>@coupon.MinOrderValue.ToString("N0") VNĐ</td>
+                                    <td>@coupon.MaxDiscountValue.ToString("N0") VNĐ</td>
+                                    <td>@coupon.ExpiresAt.ToString("dd/MM/yyyy HH:mm")@(coupon.ExpiresAt > DateTime.Now ? "Còn hiệu lực" : "Hết hạn")</td>
+                                    <td>@(coupon.MaxUsage.HasValue ? coupon.MaxUsage.Value : "Không giới hạn")</td>
+                                    <td>@coupon.UsedCount</td>
+                                    <td>
+                                        <div class="action">
+                                            <a asp-page="/Admin/CouponsEdit" asp-route-id="@coupon.Id" class="text-info">
+                                                <i class="lni lni-pencil"></i>
+                                            </a>
+                                            <a href="#" class="text-danger delete-coupon" data-id="@coupon.Id">
+                                                <i class="lni lni-trash-can"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center">Không có mã giảm giá nào.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.Coupons != null && Model.Coupons.Any())
+        {
+            <nav aria-label="Page navigation">
+                <ul class="pagination">
+                    <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-page="/Admin/Coupons" asp-route-page="@(Model.CurrentPage - 1)">Trước</a>
+                    </li>
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                            <a class="page-link" asp-page="/Admin/Coupons" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                        <a class="page-link" asp-page="/Admin/Coupons" asp-route-page="@(Model.CurrentPage + 1)">Sau</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const token = '@token';
+            if (!token) {
+                console.error('Không tìm thấy token JWT');
+                alert('Vui lòng đăng nhập để tiếp tục');
+                window.location.href = '/Login';
+                return;
+            }
+            // Generate coupons
+            $("#generateCouponsBtn").click(function (e) {
+                e.preventDefault();
+                if (confirm("Bạn có muốn tạo mã giảm giá tự động không?")) {
+                    $.ajax({
+                        url: "http://localhost:8080/api/v1/coupons/generate",
+                        type: "POST",
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        },
+                        success: function () {
+                            alert("Tạo mã giảm giá tự động thành công!");
+                            location.reload();
+                        },
+                        error: function (xhr) {
+                            alert("Lỗi khi tạo mã giảm giá: " + (xhr.responseJSON?.loi || "Vui lòng thử lại."));
+                        }
+                    });
+                }
+            });
+
+            // Delete coupon
+            $(".delete-coupon").click(function (e) {
+                e.preventDefault();
+                var couponId = $(this).data("id");
+                if (confirm("Bạn có chắc muốn xóa mã giảm giá này không?")) {
+                    $.ajax({
+                        url: "http://localhost:8080/api/v1/coupons/" + couponId,
+                        type: "DELETE",
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        },
+                        success: function () {
+                            alert("Xóa mã giảm giá thành công!");
+                            location.reload();
+                        },
+                        error: function (xhr) {
+                            alert("Lỗi khi xóa mã giảm giá: " + (xhr.responseJSON?.loi || "Vui lòng thử lại."));
+                        }
+                    });
+                }
+            });           
+        });
+    </script>
+}

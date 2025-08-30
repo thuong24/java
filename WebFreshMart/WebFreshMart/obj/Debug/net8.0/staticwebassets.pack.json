@@ -1,0 +1,1057 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\WebFreshMart.bundle.scp.css",
+      "PackagePath": "staticwebassets\\WebFreshMart.bundle.scp.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\admin\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\fullcalendar.css",
+      "PackagePath": "staticwebassets\\admin\\css\\fullcalendar.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\lineicons.css",
+      "PackagePath": "staticwebassets\\admin\\css\\lineicons.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\loading-bar.min.css",
+      "PackagePath": "staticwebassets\\admin\\css\\loading-bar.min.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\main.css",
+      "PackagePath": "staticwebassets\\admin\\css\\main.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\materialdesignicons.min.css",
+      "PackagePath": "staticwebassets\\admin\\css\\materialdesignicons.min.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\css\\morris.css",
+      "PackagePath": "staticwebassets\\admin\\css\\morris.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\lineicons.eot",
+      "PackagePath": "staticwebassets\\admin\\fonts\\lineicons.eot"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\lineicons.svg",
+      "PackagePath": "staticwebassets\\admin\\fonts\\lineicons.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\lineicons.ttf",
+      "PackagePath": "staticwebassets\\admin\\fonts\\lineicons.ttf"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\lineicons.woff",
+      "PackagePath": "staticwebassets\\admin\\fonts\\lineicons.woff"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\lineicons.woff2",
+      "PackagePath": "staticwebassets\\admin\\fonts\\lineicons.woff2"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\materialdesignicons-webfont.eot",
+      "PackagePath": "staticwebassets\\admin\\fonts\\materialdesignicons-webfont.eot"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\materialdesignicons-webfont.ttf",
+      "PackagePath": "staticwebassets\\admin\\fonts\\materialdesignicons-webfont.ttf"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\materialdesignicons-webfont.woff",
+      "PackagePath": "staticwebassets\\admin\\fonts\\materialdesignicons-webfont.woff"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\fonts\\materialdesignicons-webfont.woff2",
+      "PackagePath": "staticwebassets\\admin\\fonts\\materialdesignicons-webfont.woff2"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\auth\\reset-password.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\auth\\reset-password.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\auth\\shape.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\auth\\shape.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\auth\\signin-image.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\auth\\signin-image.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\auth\\signup-image.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\auth\\signup-image.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-1\\admin-1.png",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-1\\admin-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-1\\admin-2.png",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-1\\admin-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-1\\admin-3.png",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-1\\admin-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-1\\card-1.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-1\\card-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-1\\card-2.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-1\\card-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-1\\card-3.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-1\\card-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-2\\card-1.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-2\\card-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-2\\card-2.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-2\\card-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-2\\card-3.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-2\\card-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-4\\card-1.png",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-4\\card-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-4\\card-2.png",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-4\\card-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-4\\card-3.png",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-4\\card-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-5\\card-1.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-5\\card-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-5\\card-2.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-5\\card-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-6\\card-1.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-6\\card-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-6\\card-2.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-6\\card-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-6\\card-3.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-6\\card-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\cards\\card-style-6\\card-4.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\cards\\card-style-6\\card-4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\clients\\client-profile.png",
+      "PackagePath": "staticwebassets\\admin\\images\\clients\\client-profile.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\clients\\clients-cover.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\clients\\clients-cover.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\favicon.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\favicon.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\invoice\\uideck-logo.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\invoice\\uideck-logo.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\lead\\lead-1.png",
+      "PackagePath": "staticwebassets\\admin\\images\\lead\\lead-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\lead\\lead-2.png",
+      "PackagePath": "staticwebassets\\admin\\images\\lead\\lead-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\lead\\lead-3.png",
+      "PackagePath": "staticwebassets\\admin\\images\\lead\\lead-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\lead\\lead-4.png",
+      "PackagePath": "staticwebassets\\admin\\images\\lead\\lead-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\lead\\lead-5.png",
+      "PackagePath": "staticwebassets\\admin\\images\\lead\\lead-5.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\lead\\lead-6.png",
+      "PackagePath": "staticwebassets\\admin\\images\\lead\\lead-6.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\logo\\logo-2.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\logo\\logo-2.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\logo\\logo-icon-big.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\logo\\logo-icon-big.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\logo\\logo-white.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\logo\\logo-white.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\logo\\logo.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\logo\\logo.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\modals\\image-1.svg",
+      "PackagePath": "staticwebassets\\admin\\images\\modals\\image-1.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\products\\product-mini-1.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\products\\product-mini-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\products\\product-mini-2.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\products\\product-mini-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\products\\product-mini-3.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\products\\product-mini-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\products\\product-mini-4.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\products\\product-mini-4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\products\\product-mini-5.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\products\\product-mini-5.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\profile\\profile-1.png",
+      "PackagePath": "staticwebassets\\admin\\images\\profile\\profile-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\profile\\profile-cover.jpg",
+      "PackagePath": "staticwebassets\\admin\\images\\profile\\profile-cover.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\profile\\profile-image.png",
+      "PackagePath": "staticwebassets\\admin\\images\\profile\\profile-image.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\profile\\profile.png",
+      "PackagePath": "staticwebassets\\admin\\images\\profile\\profile.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\projects\\image-1.png",
+      "PackagePath": "staticwebassets\\admin\\images\\projects\\image-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\projects\\image-2.png",
+      "PackagePath": "staticwebassets\\admin\\images\\projects\\image-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\images\\projects\\image-3.png",
+      "PackagePath": "staticwebassets\\admin\\images\\projects\\image-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\Chart.min.js",
+      "PackagePath": "staticwebassets\\admin\\js\\Chart.min.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\admin\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\dynamic-pie-chart.js",
+      "PackagePath": "staticwebassets\\admin\\js\\dynamic-pie-chart.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\fullcalendar.js",
+      "PackagePath": "staticwebassets\\admin\\js\\fullcalendar.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\jvectormap.min.js",
+      "PackagePath": "staticwebassets\\admin\\js\\jvectormap.min.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\loading-bar.min.js",
+      "PackagePath": "staticwebassets\\admin\\js\\loading-bar.min.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\main.js",
+      "PackagePath": "staticwebassets\\admin\\js\\main.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\moment.min.js",
+      "PackagePath": "staticwebassets\\admin\\js\\moment.min.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\polyfill.js",
+      "PackagePath": "staticwebassets\\admin\\js\\polyfill.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\admin\\js\\world-merc.js",
+      "PackagePath": "staticwebassets\\admin\\js\\world-merc.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\css\\reponsive.css",
+      "PackagePath": "staticwebassets\\css\\reponsive.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\css\\style.css",
+      "PackagePath": "staticwebassets\\css\\style.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\404-left.png",
+      "PackagePath": "staticwebassets\\img\\404-left.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\404-right.jpg",
+      "PackagePath": "staticwebassets\\img\\404-right.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\avatar.jpg",
+      "PackagePath": "staticwebassets\\img\\avatar.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home1-banner-1.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home1-banner-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home1-banner-2.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home1-banner-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home1-banner-3.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home1-banner-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home2-banner-1.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home2-banner-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home2-banner-2.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home2-banner-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home2-banner-3.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home2-banner-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home2-banner-4.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home2-banner-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home2-banner-5.png",
+      "PackagePath": "staticwebassets\\img\\banner\\home2-banner-5.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home3-banner-1.jpg",
+      "PackagePath": "staticwebassets\\img\\banner\\home3-banner-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home3-banner-2.jpg",
+      "PackagePath": "staticwebassets\\img\\banner\\home3-banner-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home3-banner-3.jpg",
+      "PackagePath": "staticwebassets\\img\\banner\\home3-banner-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home3-banner-4.jpg",
+      "PackagePath": "staticwebassets\\img\\banner\\home3-banner-4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\banner\\home3-banner-5.jpg",
+      "PackagePath": "staticwebassets\\img\\banner\\home3-banner-5.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-breadcrumb.jpg",
+      "PackagePath": "staticwebassets\\img\\bg-breadcrumb.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-countdown.png",
+      "PackagePath": "staticwebassets\\img\\bg-countdown.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-footer-4.png",
+      "PackagePath": "staticwebassets\\img\\bg-footer-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-footer-intro.jpg",
+      "PackagePath": "staticwebassets\\img\\bg-footer-intro.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-header-4.png",
+      "PackagePath": "staticwebassets\\img\\bg-header-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-intro-4.png",
+      "PackagePath": "staticwebassets\\img\\bg-intro-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-intro.jpg",
+      "PackagePath": "staticwebassets\\img\\bg-intro.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-intro.png",
+      "PackagePath": "staticwebassets\\img\\bg-intro.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-nav.png",
+      "PackagePath": "staticwebassets\\img\\bg-nav.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-newsletter.png",
+      "PackagePath": "staticwebassets\\img\\bg-newsletter.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-popup.png",
+      "PackagePath": "staticwebassets\\img\\bg-popup.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-tab-2.png",
+      "PackagePath": "staticwebassets\\img\\bg-tab-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-tab-active.png",
+      "PackagePath": "staticwebassets\\img\\bg-tab-active.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-tab.png",
+      "PackagePath": "staticwebassets\\img\\bg-tab.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-testimonial-2.png",
+      "PackagePath": "staticwebassets\\img\\bg-testimonial-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\bg-testimonial.png",
+      "PackagePath": "staticwebassets\\img\\bg-testimonial.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog-banner.jpg",
+      "PackagePath": "staticwebassets\\img\\blog-banner.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-1.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-2.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-3.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-4.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-5.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-5.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-6.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-6.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-7.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-7.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-8.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-8.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-detail-1.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-detail-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\blog\\blog-detail-2.jpg",
+      "PackagePath": "staticwebassets\\img\\blog\\blog-detail-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\contact-icon.png",
+      "PackagePath": "staticwebassets\\img\\contact-icon.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\favicon.png",
+      "PackagePath": "staticwebassets\\img\\favicon.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\footer-image.png",
+      "PackagePath": "staticwebassets\\img\\footer-image.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home1-payment-1.png",
+      "PackagePath": "staticwebassets\\img\\home1-payment-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home1-payment-2.png",
+      "PackagePath": "staticwebassets\\img\\home1-payment-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home1-payment-3.png",
+      "PackagePath": "staticwebassets\\img\\home1-payment-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home1-payment-4.png",
+      "PackagePath": "staticwebassets\\img\\home1-payment-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home2-payment-1.png",
+      "PackagePath": "staticwebassets\\img\\home2-payment-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home2-payment-2.png",
+      "PackagePath": "staticwebassets\\img\\home2-payment-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\home2-payment-3.png",
+      "PackagePath": "staticwebassets\\img\\home2-payment-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-1.png",
+      "PackagePath": "staticwebassets\\img\\instagram-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-2.png",
+      "PackagePath": "staticwebassets\\img\\instagram-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-3.png",
+      "PackagePath": "staticwebassets\\img\\instagram-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-4.png",
+      "PackagePath": "staticwebassets\\img\\instagram-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-5.png",
+      "PackagePath": "staticwebassets\\img\\instagram-5.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-6.png",
+      "PackagePath": "staticwebassets\\img\\instagram-6.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-7.png",
+      "PackagePath": "staticwebassets\\img\\instagram-7.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\instagram-8.png",
+      "PackagePath": "staticwebassets\\img\\instagram-8.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-1.png",
+      "PackagePath": "staticwebassets\\img\\intro-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-2.png",
+      "PackagePath": "staticwebassets\\img\\intro-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-icon-1.png",
+      "PackagePath": "staticwebassets\\img\\intro-icon-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-icon-2.png",
+      "PackagePath": "staticwebassets\\img\\intro-icon-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-icon-3.png",
+      "PackagePath": "staticwebassets\\img\\intro-icon-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-icon-4.png",
+      "PackagePath": "staticwebassets\\img\\intro-icon-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-social-1.png",
+      "PackagePath": "staticwebassets\\img\\intro-social-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-social-2.png",
+      "PackagePath": "staticwebassets\\img\\intro-social-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-social-3.png",
+      "PackagePath": "staticwebassets\\img\\intro-social-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\intro-social-4.png",
+      "PackagePath": "staticwebassets\\img\\intro-social-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\language-de.jpg",
+      "PackagePath": "staticwebassets\\img\\language-de.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\language-en.jpg",
+      "PackagePath": "staticwebassets\\img\\language-en.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\language-fr.jpg",
+      "PackagePath": "staticwebassets\\img\\language-fr.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\leaf.png",
+      "PackagePath": "staticwebassets\\img\\leaf.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\logo-2.png",
+      "PackagePath": "staticwebassets\\img\\logo-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\logo-3.png",
+      "PackagePath": "staticwebassets\\img\\logo-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\logo.png",
+      "PackagePath": "staticwebassets\\img\\logo.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\partner-1.jpg",
+      "PackagePath": "staticwebassets\\img\\partner-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\partner-2.jpg",
+      "PackagePath": "staticwebassets\\img\\partner-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\partner-3.jpg",
+      "PackagePath": "staticwebassets\\img\\partner-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\partner-4.jpg",
+      "PackagePath": "staticwebassets\\img\\partner-4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\partner-5.jpg",
+      "PackagePath": "staticwebassets\\img\\partner-5.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\partner-6.jpg",
+      "PackagePath": "staticwebassets\\img\\partner-6.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\payment.png",
+      "PackagePath": "staticwebassets\\img\\payment.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\1.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\10.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\10.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\11.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\11.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\12.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\12.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\13.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\13.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\14.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\14.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\15.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\15.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\16.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\16.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\17.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\17.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\18.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\18.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\19.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\19.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\2.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\20.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\20.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\21.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\21.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\22.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\22.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\23.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\23.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\24.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\24.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\26.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\26.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\28.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\28.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\3.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\30.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\30.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\31.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\31.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\33.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\33.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\38.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\38.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\4.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\40.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\40.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\5.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\5.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\6.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\6.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\7.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\7.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\8.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\8.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\9.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\9.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\category-1.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\category-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\category-2.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\category-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\category-3.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\category-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\category-4.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\category-4.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\category-5.jpg",
+      "PackagePath": "staticwebassets\\img\\product\\category-5.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\product-category-0.png",
+      "PackagePath": "staticwebassets\\img\\product\\product-category-0.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\product-category-1.png",
+      "PackagePath": "staticwebassets\\img\\product\\product-category-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\product-category-2.png",
+      "PackagePath": "staticwebassets\\img\\product\\product-category-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\product-category-3.png",
+      "PackagePath": "staticwebassets\\img\\product\\product-category-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\product-category-4.png",
+      "PackagePath": "staticwebassets\\img\\product\\product-category-4.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\product\\product-category-5.png",
+      "PackagePath": "staticwebassets\\img\\product\\product-category-5.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home1-slideshow-1.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home1-slideshow-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home1-slideshow-2.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home1-slideshow-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home1-slideshow-3.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home1-slideshow-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home2-slideshow-1.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home2-slideshow-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home2-slideshow-2.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home2-slideshow-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home2-slideshow-3.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home2-slideshow-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home3-slideshow-1.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home3-slideshow-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home3-slideshow-2.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home3-slideshow-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home3-slideshow-3.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home3-slideshow-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home4-slideshow-1.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home4-slideshow-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home4-slideshow-2.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home4-slideshow-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home4-slideshow-3.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home4-slideshow-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home5-slideshow-1.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home5-slideshow-1.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home5-slideshow-2.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home5-slideshow-2.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\slideshow\\home5-slideshow-3.jpg",
+      "PackagePath": "staticwebassets\\img\\slideshow\\home5-slideshow-3.jpg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\testimonial-1.png",
+      "PackagePath": "staticwebassets\\img\\testimonial-1.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\testimonial-2.png",
+      "PackagePath": "staticwebassets\\img\\testimonial-2.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\img\\testimonial-3.png",
+      "PackagePath": "staticwebassets\\img\\testimonial-3.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\js\\main.js",
+      "PackagePath": "staticwebassets\\js\\main.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\css\\bootstrap.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-2.html",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-2.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-3.html",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-3.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-4.html",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-4.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-5.html",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular-5.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular.html",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\fonts\\glyphicons-halflings-regular.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\fonts\\glyphicons-halflings-regulard41d.html",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\fonts\\glyphicons-halflings-regulard41d.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\bootstrap\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\libs\\bootstrap\\js\\bootstrap.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\elevatezoom\\jquery.elevatezoom.js",
+      "PackagePath": "staticwebassets\\libs\\elevatezoom\\jquery.elevatezoom.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\css\\font-awesome.min.css",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\css\\font-awesome.min.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62-2.html",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62-2.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.eot",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.eot"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.html",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.svg",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.svg"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.woff",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\fonts\\fontawesome-webfont5b62.woff"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-awesome\\fonts\\fontawesome-webfontd41d.eot",
+      "PackagePath": "staticwebassets\\libs\\font-awesome\\fonts\\fontawesome-webfontd41d.eot"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-material\\css\\material-design-iconic-font.min.css",
+      "PackagePath": "staticwebassets\\libs\\font-material\\css\\material-design-iconic-font.min.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-material\\fonts\\Material-Design-Iconic-Fontd1f1-2.html",
+      "PackagePath": "staticwebassets\\libs\\font-material\\fonts\\Material-Design-Iconic-Fontd1f1-2.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-material\\fonts\\Material-Design-Iconic-Fontd1f1.html",
+      "PackagePath": "staticwebassets\\libs\\font-material\\fonts\\Material-Design-Iconic-Fontd1f1.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\font-material\\fonts\\Material-Design-Iconic-Fontd1f1.woff",
+      "PackagePath": "staticwebassets\\libs\\font-material\\fonts\\Material-Design-Iconic-Fontd1f1.woff"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\jquery.countdown\\jquery.countdown.js",
+      "PackagePath": "staticwebassets\\libs\\jquery.countdown\\jquery.countdown.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\jquery\\jquery.js",
+      "PackagePath": "staticwebassets\\libs\\jquery\\jquery.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\nivo-slider\\css\\animate.css",
+      "PackagePath": "staticwebassets\\libs\\nivo-slider\\css\\animate.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\nivo-slider\\css\\arrows.png",
+      "PackagePath": "staticwebassets\\libs\\nivo-slider\\css\\arrows.png"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\nivo-slider\\css\\nivo-slider.css",
+      "PackagePath": "staticwebassets\\libs\\nivo-slider\\css\\nivo-slider.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\nivo-slider\\css\\style.css",
+      "PackagePath": "staticwebassets\\libs\\nivo-slider\\css\\style.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\nivo-slider\\js\\jquery.nivo.slider.js",
+      "PackagePath": "staticwebassets\\libs\\nivo-slider\\js\\jquery.nivo.slider.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\owl.carousel\\assets\\owl.carousel.min.css",
+      "PackagePath": "staticwebassets\\libs\\owl.carousel\\assets\\owl.carousel.min.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\owl.carousel\\assets\\owl.video.play.html",
+      "PackagePath": "staticwebassets\\libs\\owl.carousel\\assets\\owl.video.play.html"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\owl.carousel\\owl.carousel.min.js",
+      "PackagePath": "staticwebassets\\libs\\owl.carousel\\owl.carousel.min.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\slider-range\\css\\jslider.css",
+      "PackagePath": "staticwebassets\\libs\\slider-range\\css\\jslider.css"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\slider-range\\js\\draggable-0.1.js",
+      "PackagePath": "staticwebassets\\libs\\slider-range\\js\\draggable-0.1.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\slider-range\\js\\jquery.dependClass-0.1.js",
+      "PackagePath": "staticwebassets\\libs\\slider-range\\js\\jquery.dependClass-0.1.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\slider-range\\js\\jquery.slider.js",
+      "PackagePath": "staticwebassets\\libs\\slider-range\\js\\jquery.slider.js"
+    },
+    {
+      "Id": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\wwwroot\\libs\\slider-range\\js\\tmpl.js",
+      "PackagePath": "staticwebassets\\libs\\slider-range\\js\\tmpl.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.WebFreshMart.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.WebFreshMart.props",
+      "PackagePath": "build\\WebFreshMart.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.WebFreshMart.props",
+      "PackagePath": "buildMultiTargeting\\WebFreshMart.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.WebFreshMart.props",
+      "PackagePath": "buildTransitive\\WebFreshMart.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

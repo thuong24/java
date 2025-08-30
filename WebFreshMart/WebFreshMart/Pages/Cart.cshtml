@@ -1,0 +1,76 @@
+﻿@page
+@model WebFreshMart.Pages.CartModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div id="content" class="site-content">
+    <div id="breadcrumb">
+        <div class="container">
+            <h2 class="title">Shopping Cart</h2>
+            <ul class="breadcrumb">
+                <li><a href="/" title="Home">Home</a></li>
+                <li><span>Shopping Cart</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-cart">
+            <div class="table-responsive">
+                <table class="cart-summary table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>&nbsp;</th>
+                            <th class="text-center">Hình ảnh</th>
+                            <th>Tên</th>
+                            <th class="text-center">Giá</th>
+                            <th class="text-center">Số lượng</th>
+                            <th class="text-center">Tổng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Cart.Items != null && Model.Cart.Items.Any())
+                        {
+                            foreach (var item in Model.Cart.Items)
+                            {
+                                <tr>
+                                    <td class="product-remove">
+                                        <a class="remove" href="#" data-cart-id="@Model.Cart.CartId" data-item-id="@item.Id">
+                                            <i class="fa fa-times"></i>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <img width="80" src="@($"http://localhost:8080{item.ImageUrl}")" alt="@item.ProductName" />
+                                    </td>
+                                    <td>@item.ProductName</td>
+                                    <td class="text-center">@item.Price.ToString("N0") ₫</td>
+                                    <td class="text-center">@item.Quantity</td>
+                                    <td class="text-center">@((item.Price * item.Quantity).ToString("N0")) ₫</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">Giỏ hàng trống</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" class="text-right font-weight-bold">Tổng cộng</td>
+                            <td class="text-center font-weight-bold">@Model.Cart.TotalPrice.ToString("N0") ₫</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="checkout-btn">
+                <a href="/CheckOut" class="btn btn-primary pull-right">
+                    <span>Proceed to checkout</span>
+                    <i class="fa fa-angle-right ml-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

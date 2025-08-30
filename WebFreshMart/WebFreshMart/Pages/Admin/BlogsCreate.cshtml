@@ -1,0 +1,71 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.BlogsCreateModel
+@{
+    ViewData["Title"] = "Tạo bài viết mới";
+	Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+<section class="tab-components">
+    <div class="container-fluid">
+        <!-- Title wrapper -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a href="/Admin/Blogs" class="btn btn-primary">Quay về</a>
+            </div>
+            <h2>Tạo bài viết mới</h2>
+        </div>
+
+        <!-- Success/Error messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- Form -->
+        <div class="form-elements-wrapper">
+            <form method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card-style mb-30">
+                            <h6 class="mb-25">Thông tin bài viết</h6>
+
+                            <!-- Title -->
+                            <div class="input-style-1">
+                                <label>Tiêu đề</label>
+                                <input asp-for="Blog.Title" type="text" class="form-control" placeholder="Nhập tiêu đề bài viết" required />
+                                <span asp-validation-for="Blog.Title" class="text-danger"></span>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="input-style-2">
+                                <label>Nội dung</label>
+                                <textarea asp-for="Blog.Content" class="form-control" rows="5" placeholder="Nhập nội dung bài viết" required></textarea>
+                                <span asp-validation-for="Blog.Content" class="text-danger"></span>
+                            </div>
+
+                            <!-- Image -->
+                            <div class="input-style-4">
+                                <label>Hình ảnh bài viết</label>
+                                <input type="file" name="image" class="form-control" accept="image/*" />
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="main-btn primary-btn btn-hover">Thêm mới</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

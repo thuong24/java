@@ -1,0 +1,153 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.ProductsModel
+@{
+    ViewData["Title"] = "Products page";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+<!-- ========== section start ========== -->
+<section class="section">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a href="/Admin/ProductsCreate" class="btn btn-primary">Thêm sản phẩm mới</a>
+            </div>
+            <!-- end row -->
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card-style mb-30">
+                    
+                    <!-- End Title -->
+                    <div class="table-responsive">
+                        <table class="table top-selling-table">
+                            <thead>
+                                <tr>
+                                    <th>
+										<h6 class="text-sm text-medium">Sản phẩm</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Giá bán</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Giá nhập</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Số lượng</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium text-end">
+                                            Actions <i class="lni lni-arrows-vertical"></i>
+                                        </h6>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.ProductPage.Products != null && Model.ProductPage.Products.Any())
+                                {
+                                    @foreach (var product in Model.ProductPage.Products)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="product">
+                                                    <div class="image">
+                                                        <img src="@(product.ImageUrls != null && product.ImageUrls.Count > 0
+                                                            ? "http://localhost:8080" + product.ImageUrls[0]
+                                                            : "/images/no-image.png")"
+                                                             alt="@product.Name" />
+                                                    </div>
+                                                    <p class="text-sm">@product.Name</p>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="product">
+                                                    <p class="text-sm">@(product.Price.ToString("N0")) ₫</p>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="product">
+                                                    <p class="text-sm">@(product.SalePrice.ToString("N0")) ₫</p>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="product">
+                                                    <p class="text-sm">@(product.StockQuantity?.ToString() ?? "-")</p>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="action justify-content-end">
+                                                    <button class="edit">
+                                                        <a href="/Admin/ProductsEdit/@product.ProductId" class="text-gray">
+                                                            <i class="lni lni-pencil"></i>
+                                                        </a>
+                                                    </button>
+                                                    <form method="post" asp-page-handler="Delete" asp-route-id="@product.ProductId" style="display:inline;">
+                                                        <button type="submit" class="text-danger" onclick="return confirm('Bạn có chắc muốn xóa?');">
+                                                            <i class="lni lni-trash-can"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center">Không có sản phẩm nào để hiển thị.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <!-- End Table -->
+                    </div>
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(Model.CurrentPage == 0 ? "disabled" : "")">
+                                <a class="page-link" asp-page="/Admin/Products" asp-route-page="@(Model.CurrentPage - 1)" asp-route-size="@Model.PageSize" asp-route-sort="@Model.Sort">Previous</a>
+                            </li>
+                            @for (int i = 0; i < Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                                    <a class="page-link" asp-page="/Admin/Products" asp-route-page="@i" asp-route-size="@Model.PageSize" asp-route-sort="@Model.Sort">@(i + 1)</a>
+                                </li>
+                            }
+                            <li class="page-item @(Model.CurrentPage == Model.TotalPages - 1 ? "disabled" : "")">
+                                <a class="page-link" asp-page="/Admin/Products" asp-route-page="@(Model.CurrentPage + 1)" asp-route-size="@Model.PageSize" asp-route-sort="@Model.Sort">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <!-- End Col -->
+        </div>
+        <!-- End Row -->
+    </div>
+    <!-- end container -->
+</section>
+<!-- ========== section end ========== -->
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.arrow').on('click', function () {
+                $(this).toggleClass('collapsed');
+                var target = $(this).data('target');
+                $(target).collapse('toggle');
+            });
+        });
+    </script>
+}

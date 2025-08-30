@@ -1,0 +1,391 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Desktop\\WebFreshMart\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\orderhistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\orderhistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\cart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\cart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\orders.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\orders.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\coupons.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\coupons.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\products.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\products.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\product.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\product.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\product.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\product.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\checkout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\checkout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\manufacturers.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\manufacturers.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\productdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\productdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\productdetail.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\productdetail.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\products.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\products.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\productsedit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\productsedit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\admin\\productsedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\admin\\productsedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|d:\\desktop\\webfreshmart\\webfreshmart\\pages\\cart.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084071DD-2B23-44DA-972B-6FA7118EAB55}|WebFreshMart\\WebFreshMart.csproj|solutionrelative:webfreshmart\\pages\\cart.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 19,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Login.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Login.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T07:13:46.93Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OrderHistory.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\OrderHistory.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\OrderHistory.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\OrderHistory.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\OrderHistory.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACMAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T07:01:11.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Manufacturers.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Manufacturers.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\Manufacturers.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Manufacturers.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\Manufacturers.cshtml.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAwwDUAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-29T07:00:45.244Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ProductDetail.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\ProductDetail.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\ProductDetail.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\ProductDetail.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\ProductDetail.cshtml",
+              "ViewState": "AgIAAM8AAAAAAAAAAAAuwOIAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T01:56:36.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ProductsEdit.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACgAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T01:55:58.477Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ProductsEdit.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\ProductsEdit.cshtml.cs",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAAwHAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-29T01:52:15.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Product.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Product.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Product.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Product.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Product.cshtml.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAqwFsAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-29T01:41:25.508Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProductDetail.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\ProductDetail.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\ProductDetail.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\ProductDetail.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\ProductDetail.cshtml.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAowHkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-29T01:41:18.289Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Product.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Product.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Product.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Product.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Product.cshtml",
+              "ViewState": "AgIAAJIBAAAAAAAAAAAAAJcBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-28T08:58:14.533Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAAANIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-28T08:57:16.786Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAHMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T17:51:39.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Products.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Products.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\Products.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Products.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\Products.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAFkAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T17:28:46.723Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Orders.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Orders.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\Orders.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Orders.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\Orders.cshtml.cs",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAzwC0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T15:15:57.574Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Products.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Products.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\Products.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Products.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\Products.cshtml.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAkwIEAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T09:08:06.251Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Coupons.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Coupons.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Admin\\Coupons.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Admin\\Coupons.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Admin\\Coupons.cshtml",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAHIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-25T06:03:01.052Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CheckOut.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\CheckOut.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\CheckOut.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\CheckOut.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\CheckOut.cshtml.cs",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAIwLIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T12:55:02.643Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Cart.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Cart.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Cart.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Cart.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Cart.cshtml.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAQwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T12:54:09.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CheckOut.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\CheckOut.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\CheckOut.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\CheckOut.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\CheckOut.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T07:42:08.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Cart.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Cart.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Cart.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Cart.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Cart.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAEsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T15:29:42.459Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Index.cshtml",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Index.cshtml",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAO0AAAAAAAAAAAAAAMwAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T07:01:56.274Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Controllers\\CartController.cs",
+              "RelativeToolTip": "WebFreshMart\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB8AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-22T07:02:46.985Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "WebFreshMart\\Pages\\Index.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\WebFreshMart\\WebFreshMart\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "WebFreshMart\\Pages\\Index.cshtml.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAAwAgAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-19T14:42:50.473Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

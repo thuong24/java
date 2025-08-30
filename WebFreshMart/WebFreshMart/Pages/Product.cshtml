@@ -1,0 +1,484 @@
+﻿@page
+@model WebFreshMart.Pages.ProductModel
+@{
+	ViewData["Title"] = "Sản phẩm";
+	Layout = "~/Pages/Shared/_Layout.cshtml";
+	var userId = Request.Cookies["UserId"];
+	var sessionId = Request.Cookies["sessionId"];
+}
+
+<!-- Main Content -->
+<div id="content" class="site-content">
+	<!-- Breadcrumb -->
+	<div id="breadcrumb">
+		<div class="container">
+			<h2 class="title">Fruit</h2>
+
+			<ul class="breadcrumb">
+				<li><a href="#" title="Home">Trang chủ</a></li>
+				<li><a href="#" title="Fruit">Fruit</a></li>
+				<li><span>Tomato</span></li>
+			</ul>
+		</div>
+	</div>
+
+
+	<div class="container">
+		<div class="row">
+			<!-- Page Content -->
+			<div id="center-column" class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+				<div class="product-category-page">
+					<!-- Nav Bar -->
+					<div class="products-bar">
+						<div class="row">
+							<div class="col-md-6 col-xs-6">
+								<div class="gridlist-toggle" role="tablist">
+									<ul class="nav nav-tabs">
+										<li class="active"><a href="#products-grid" data-toggle="tab" aria-expanded="true"><i class="fa fa-th-large"></i></a></li>
+										<li><a href="#products-list" data-toggle="tab" aria-expanded="false"><i class="fa fa-bars"></i></a></li>
+									</ul>
+								</div>
+								@{
+									var startItem = Model.ProductPage.CurrentPage * Model.ProductPage.PageSize + 1;
+									var endItem = Math.Min(startItem + Model.ProductPage.Products.Count - 1, Model.ProductPage.TotalItems);
+									var totalItems = Model.ProductPage.TotalItems;
+								}
+								<div class="total-products">Có @totalItems sản phẩm</div>
+							</div>
+
+							<div class="col-md-6 col-xs-6">
+								<div class="filter-bar">
+									<form action="#" class="pull-right">
+										<div class="select">
+											<select class="form-control">
+												<option value="">Sắp xếp theo</option>
+												<option value="1">Giá: Thấp đến cao</option>
+												<option value="2">Giá: Cao đến thấp</option>
+												<option value="3">Tên sản phẩm: A đến Z</option>
+												<option value="4">Tên sản phẩm: Z đến A</option>
+												<option value="5">Còn hàng</option>
+											</select>
+										</div>
+									</form>
+									<form action="#" class="pull-right">
+										<div class="select">
+											<select class="form-control">
+												<option value="">Liên quan</option>
+												<option value="1">Giá: Thấp đến cao</option>
+												<option value="2">Giá: Cao đến thấp</option>
+												<option value="3">Tên sản phẩm: A đến Z</option>
+												<option value="4">Tên sản phẩm: Z đến A</option>
+												<option value="5">Còn hàng</option>
+											</select>
+										</div>
+									</form>
+								</div>
+							</div>
+
+						</div>
+					</div>
+
+					<div class="tab-content">
+						<!-- Products Grid -->
+						<div class="tab-pane active" id="products-grid">
+							<div class="products-block">
+								<div class="row">
+									@foreach (var product in Model.ProductPage.Products)
+									{
+										<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+											<div class="product-item">
+												<div class="product-image">
+													<a href="/ProductDetail/@product.ProductId">
+														<img class="img-responsive" src="@(product.ImageUrls != null && product.ImageUrls.Count > 0
+                                                            ? "http://localhost:8080" + product.ImageUrls[0]
+                                                            : "/images/no-image.png")" alt="Product Image">
+													</a>
+												</div>
+
+												<div class="product-title">
+													<a href="product-detail-left-sidebar.html">
+														@product.Name
+													</a>
+												</div>
+
+												<div class="product-rating">
+													<span>@(product.Rating?.ToString("F1") ?? "0.0")/5</span>
+													@{
+														var rating = product.Rating ?? 0;
+														var fullStars = (int)Math.Ceiling(rating);
+														var emptyStars = 5 - fullStars;
+													}
+													@for (int i = 0; i < fullStars; i++)
+													{
+														<div class="star on"></div>
+													}
+													@for (int i = 0; i < emptyStars; i++)
+													{
+														<div class="star"></div>
+													}
+												</div>
+
+												<div class="product-price">
+													<span class="sale-price">@(product.Price.ToString("N0")) ₫</span>
+													@if (product.Price < product.SalePrice)
+													{
+														<span class="base-price">@(product.SalePrice.ToString("N0")) ₫</span>
+													}
+												</div>
+
+												<div class="product-buttons">
+													<a class="add-to-cart"
+													   data-product-id="@product.ProductId"
+													   data-product-name="@product.Name"
+													   data-product-price="@product.Price">
+														<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+													</a>
+
+
+													<a class="add-wishlist" href="#">
+														<i class="fa fa-heart" aria-hidden="true"></i>
+													</a>
+
+													<a class="quickview" href="#">
+														<i class="fa fa-eye" aria-hidden="true"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+									}
+								</div>
+							</div>
+						</div>
+
+						<!-- Products List -->
+						<div class="tab-pane" id="products-list">
+							<div class="products-block layout-5">
+								@foreach (var product in Model.ProductPage.Products)
+							{
+								<div class="product-item">
+									<div class="row">
+										<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+											<div class="product-image">
+													<a href="/ProductDetail/@product.ProductId">
+														<img class="img-responsive" src="@(product.ImageUrls != null && product.ImageUrls.Count > 0
+                                                            ? "http://localhost:8080" + product.ImageUrls[0]
+                                                            : "/images/no-image.png")" alt="Product Image">
+												</a>
+											</div>
+										</div>
+
+										<div class="col-lg-8 col-md-8 col-sm-6 col-xs-12">
+											<div class="product-info">
+												<div class="product-title">
+													<a href="product-detail-left-sidebar.html">
+															@product.Name
+													</a>
+												</div>
+
+													<div class="product-rating">
+														<span>@(product.Rating?.ToString("F1") ?? "0.0")/5</span>
+														@{
+															var rating = product.Rating ?? 0;
+															var fullStars = (int)Math.Ceiling(rating);
+															var emptyStars = 5 - fullStars;
+														}
+														@for (int i = 0; i < fullStars; i++)
+														{
+															<div class="star on"></div>
+														}
+														@for (int i = 0; i < emptyStars; i++)
+														{
+															<div class="star"></div>
+														}
+														<span class="review-count">(@product.ReviewCount Reviews)</span>
+													</div>												
+
+													<div class="product-price">
+														<span class="sale-price">@(product.Price.ToString("N0")) ₫</span>
+														@if (product.Price < product.SalePrice)
+														{
+															<span class="base-price">@(product.SalePrice.ToString("N0")) ₫</span>
+														}
+													</div>
+
+												<div class="product-stock">
+													<i class="fa fa-check-square-o" aria-hidden="true"></i>In stock
+												</div>
+
+												<div class="product-description">
+													@product.Description
+												</div>
+
+												<div class="product-buttons">
+														<a class="add-to-cart"
+														   data-product-id="@product.ProductId"
+														   data-product-name="@product.Name"
+														   data-product-price="@product.Price">
+															<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+														</a>
+
+
+													<a class="add-wishlist" href="#">
+														<i class="fa fa-heart" aria-hidden="true"></i>
+													</a>
+
+													<a class="quickview" href="#">
+														<i class="fa fa-eye" aria-hidden="true"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							}
+							</div>
+						</div>
+					</div>
+
+					<!-- Pagination Bar -->
+					<div class="pagination-bar">
+						<div class="row">
+							<div class="col-md-4 col-sm-4 col-xs-12">								
+								<div class="text">Đang hiển thị @startItem-@endItem trong @totalItems sản phẩm</div>
+							</div>
+
+							<div class="col-md-8 col-sm-8 col-xs-12">
+								<div class="pagination">
+									<ul class="page-list">
+										@if (Model.CurrentPage > 0)
+										{
+											<li><a class="prev" asp-page="/Product" asp-route-page="@(Model.CurrentPage - 1)" asp-route-size="@Model.PageSize" asp-route-sort="@Model.Sort">Previous</a></li>
+										}
+										@for (int i = 0; i < Model.TotalPages; i++)
+										{
+											<li><a class="@(i == Model.CurrentPage ? "current" : "")" asp-page="/Product" asp-route-page="@i" asp-route-size="@Model.PageSize" asp-route-sort="@Model.Sort">@(i + 1)</a></li>
+										}
+										@if (Model.CurrentPage < Model.TotalPages - 1)
+										{
+											<li><a class="next" asp-page="/Product" asp-route-page="@(Model.CurrentPage + 1)" asp-route-size="@Model.PageSize" asp-route-sort="@Model.Sort">Next</a></li>
+										}
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- Sidebar -->
+			<div id="right-column" class="sidebar col-lg-3 col-md-3 col-sm-3 col-xs-12">
+				<!-- Block - Product Categories -->
+				<div class="block product-categories">
+					<h3 class="block-title">Danh mục</h3>
+
+					<div class="block-content">
+						@* Duyệt danh mục cha (chỉ render nếu cha có con) *@
+						@foreach (var parentCategory in Model.CategoryTree
+											.Where(kvp => kvp.Key == 0)
+											.SelectMany(kvp => kvp.Value)
+											.Where(pc => Model.CategoryTree.ContainsKey(pc.Id)))   @* Chỉ lấy cha có con *@
+						{
+							<div class="item">
+								<span class="arrow collapsed" data-toggle="collapse" data-target="#category-@parentCategory.Id" aria-expanded="false" role="button">
+									<i class="zmdi zmdi-minus"></i>
+									<i class="zmdi zmdi-plus"></i>
+								</span>
+								<a class="category-title" asp-page="/Product" asp-route-categoryId="@parentCategory.Id">
+									@parentCategory.Name
+								</a>
+
+								<div class="sub-category collapse" id="category-@parentCategory.Id" aria-expanded="true" role="main">
+									@foreach (var subCategory in Model.CategoryTree[parentCategory.Id])
+									{
+										<div class="item">
+											<a asp-page="/Product" asp-route-categoryId="@subCategory.Id">
+												@subCategory.Name
+											</a>
+										</div>
+									}
+								</div>
+							</div>
+						}
+
+						@* Render những category không có con *@
+						@foreach (var category in Model.CategoryTree
+											.Where(kvp => kvp.Key == 0)
+											.SelectMany(kvp => kvp.Value)
+											.Where(c => !Model.CategoryTree.ContainsKey(c.Id)))
+						{
+							<div class="item">
+								<a class="category-title" asp-page="/Product" asp-route-categoryId="@category.Id">
+									@category.Name
+								</a>
+							</div>
+						}
+
+
+					</div>
+				</div>
+
+
+				<!-- Block - Filter -->
+				<div class="block product-filter">
+					<h3 class="block-title">Thể loại</h3>
+
+					<div class="block-content">
+						<div class="filter-item">
+							<h3 class="filter-title">Danh mục</h3>
+
+							<div class="filter-content">
+								<ul>
+									@foreach (var category in Model.Categories)
+									{
+										<li>
+											<label class="check">
+												<span class="custom-checkbox">
+													<input type="checkbox">
+													<span class="checkmark"></span>
+												</span>
+												<a>@category.Name <span class="quantity">(10)</span></a>
+											</label>
+										</li>
+									}
+								</ul>
+							</div>
+						</div>
+
+						<div class="filter-item">
+							<h3 class="filter-title">Nhà sản xuất</h3>
+
+							<div class="filter-content">
+								<ul>
+									@foreach (var manufacture in Model.Manufacturers)
+									{
+										<li>
+											<label class="check">
+												<span class="custom-checkbox">
+													<input type="checkbox">
+													<span class="checkmark"></span>
+												</span>
+												<a>@manufacture.Name <span class="quantity">(20)</span></a>
+											</label>
+										</li>
+									}
+								</ul>
+							</div>
+						</div>
+
+						<div class="filter-item">
+							<h3 class="filter-title">Lọc theo giá</h3>
+
+							<div class="block-content">
+								<div id="slider-range" class="tiva-filter">
+									<div class="filter-item price-filter">
+										<div class="layout-slider">
+											<input id="price-filter" name="price" value="0;100" />
+										</div>
+										<div class="layout-slider-settings"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Product Tags -->
+				<div class="block tags product-tags">
+					<h3 class="block-title">Tags</h3>
+
+					<div class="block-content">
+						<ul>
+							@foreach (var tag in Model.Tags)
+						{
+							<li><a href="#" title="@tag.Name">@tag.Name</a></li>							
+						}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+@section Scripts {
+<script>
+	$(document).on("click", ".add-to-cart", function (e) {
+		e.preventDefault();
+		const userId = '@userId';
+		const sessionId = '@sessionId';
+		let productId = $(this).data("product-id");
+		let quantity = 1; // mặc định 1, bạn có thể cho người dùng chọn
+		console.log("👉 userId:", userId);
+		console.log("👉 sessionId:", sessionId);
+		console.log("👉 productId:", productId);
+
+
+		$.ajax({
+				url: "http://localhost:8080/api/v1/carts?userId=" + userId + "&sessionId=" + sessionId,
+			type: "POST",
+			contentType: "application/json",
+			data: JSON.stringify({
+				productId: productId,
+				quantity: quantity
+			}),
+			success: function (res) {
+				console.log("Cart updated:", res);
+
+				// Sau khi thêm thành công -> gọi lại sync giỏ hàng
+				$.ajax({
+					url: "/cart/sync",
+					type: "GET",
+						success: function (res) {
+							let cartObj = JSON.parse(res.data);
+							let tbody = "";
+
+							if (cartObj.items && cartObj.items.length > 0) {
+								$(".cart-count").text(cartObj.items.length);
+
+								cartObj.items.forEach(item => {
+									tbody += `
+								<tr>
+									<td class="product-image">
+												<a href="/ProductDetail/${item.productId}">
+											<img src="http://localhost:8080${item.imageUrl}" alt="${item.productName}">
+										</a>
+									</td>
+									<td>
+										<div class="product-name">
+													<a href="/ProductDetail/${item.productId}">${item.productName}</a>
+										</div>
+										<div>${item.quantity} x <span class="product-price">${item.price.toLocaleString()}₫</span></div>
+									</td>
+									<td class="action"><a class="remove" href="#"><i class="fa fa-trash-o"></i></a></td>
+								</tr>`;
+								});
+
+								tbody += `
+							<tr class="total">
+								<td>Tổng cộng:</td>
+								<td colspan="2">${cartObj.totalPrice.toLocaleString()}₫</td>
+							</tr>
+							<tr>
+								<td colspan="3">
+									<div class="cart-button">
+										<a class="btn btn-primary" href="/Cart">Xem giỏ hàng</a>
+										<a class="btn btn-primary" href="/Checkout">Thanh toán</a>
+									</div>
+								</td>
+							</tr>`;
+							} else {
+								tbody = "<tr><td colspan='3'>Giỏ hàng trống</td></tr>";
+							}
+
+							$("#cart-body").html(tbody);
+						}
+				});
+			},
+			error: function (err) {
+				console.error("Lỗi thêm giỏ hàng", err);
+			}
+		});
+	});
+</script>
+}

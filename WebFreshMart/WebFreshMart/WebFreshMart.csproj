@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="wwwroot\admin\images\.DS_Store" />
+		<None Include="wwwroot\admin\images\auth\.DS_Store" />
+		<None Include="wwwroot\admin\images\cards\.DS_Store" />
+		<None Include="wwwroot\admin\images\cards\card-style-1\.DS_Store" />
+		<None Include="wwwroot\admin\images\cards\card-style-2\.DS_Store" />
+		<None Include="wwwroot\admin\images\cards\card-style-4\.DS_Store" />
+		<None Include="wwwroot\admin\images\cards\card-style-5\.DS_Store" />
+		<None Include="wwwroot\admin\images\cards\card-style-6\.DS_Store" />
+		<None Include="wwwroot\admin\images\clients\.DS_Store" />
+		<None Include="wwwroot\admin\images\invoice\.DS_Store" />
+		<None Include="wwwroot\admin\images\lead\.DS_Store" />
+		<None Include="wwwroot\admin\images\logo\.DS_Store" />
+		<None Include="wwwroot\admin\images\modals\.DS_Store" />
+		<None Include="wwwroot\admin\images\profile\.DS_Store" />
+		<None Include="wwwroot\admin\images\projects\.DS_Store" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="System.Net.Http.Json" Version="8.0.0" />
+		<PackageReference Include="System.Text.Json" Version="9.0.8" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.8" />
+		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.0.2" />
+		<PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.0.2" />
+	</ItemGroup>
+
+</Project>

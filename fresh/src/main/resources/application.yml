@@ -1,0 +1,70 @@
+spring:
+  servlet:
+      multipart:
+        enabled: true
+        max-file-size: 10MB
+        max-request-size: 20MB
+  jackson:
+    time-zone: Asia/Ho_Chi_Minh
+  datasource:
+    url: jdbc:mysql://localhost:3306/fresh?useSSL=false&serverTimezone=UTC&useLegacyDatetimeCode=false
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: 
+    password: 
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+security:
+  jwt:
+    secret-key: 
+    expiration-time: 864000000
+  oauth2:
+    client:
+      registration:
+        google:
+          client-id: 
+          client-secret: 
+          scope: profile, email, openid
+          client-name: Google
+        github:
+          client-id: dummy-id
+          client-secret: dummy-secret
+          scope: read:user, user:email
+          client-name: GitHub
+      provider:
+        google:
+          issuer-uri: https://accounts.google.com
+          jwk-set-uri: https://www.googleapis.com/oauth2/v3/certs
+          authorization-uri: https://accounts.google.com/o/oauth2/auth
+          token-uri: https://oauth2.googleapis.com/token
+          user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+          user-name-attribute: sub
+        github:
+          authorization-uri: https://github.com/login/oauth/authorize
+          token-uri: https://github.com/login/oauth/access_token
+          user-info-uri: https://api.github.com/user
+          user-name-attribute: login
+  redirect-uri-base: https://localhost:7175
+app:
+  redirect:
+    uri:
+      app: https://localhost:7175
+logging:
+  level:
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2.client: DEBUG
+

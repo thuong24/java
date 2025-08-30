@@ -1,0 +1,69 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.TagsCreateModel
+@{
+    ViewData["Title"] = "Tags create page";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+<section class="tab-components">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a href="/Admin/Tags" class="btn btn-primary">Quay về</a>
+            </div>
+        </div>
+        <!-- ========== title-wrapper end ========== -->
+        <!-- ========== form-elements-wrapper start ========== -->
+        <div class="form-elements-wrapper">
+            <div class="row">
+                <div class="col-lg-12">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+                    <form method="post">
+                        <!-- input style start -->
+                        <div class="card-style mb-30">
+                            <h6 class="mb-25">Thông tin tag</h6>
+                            <div class="input-style-1">
+                                <label for="Name">Tag</label>
+                                <input type="text" asp-for="Tags.Name" placeholder="Nhập tag" />
+                                <span asp-validation-for="Tags.Name" class="text-danger"></span>
+                            </div>
+                            <button type="submit" class="main-btn primary-btn-outline rounded-full btn-hover">Lưu</button>
+                            <a href="/Admin/Tags" class="main-btn secondary-btn-outline rounded-full btn-hover">Hủy</a>
+                        </div>
+                    </form>
+                    <!-- end card -->
+                </div>
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- ========== form-elements-wrapper end ========== -->
+    </div>
+    <!-- end container -->
+</section>
+<!-- ========== tab components end ========== -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

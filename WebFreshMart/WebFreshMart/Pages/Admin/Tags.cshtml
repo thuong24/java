@@ -1,0 +1,89 @@
+﻿@page
+@model WebFreshMart.Pages.Admin.TagsModel
+@{
+    ViewData["Title"] = "Tags page";
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+<!-- ========== section start ========== -->
+<section class="section">
+    <div class="container-fluid">
+        <!-- ========== title-wrapper start ========== -->
+        <div class="title-wrapper pt-30">
+            <div class="mb-3">
+                <a href="/Admin/TagsCreate" class="btn btn-primary">Thêm tag mới</a>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card-style mb-30">
+                    <div class="table-responsive">
+                        <table class="table top-selling-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <h6 class="text-sm text-medium">Tên tag</h6>
+                                    </th>
+                                    <th>
+                                        <h6 class="text-sm text-medium text-end">
+                                            Actions <i class="lni lni-arrows-vertical"></i>
+                                        </h6>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var tag in Model.Tags)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="product">
+                                                <p class="text-sm">@tag.Name</p>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="action justify-content-end">
+                                                <button class="edit">
+                                                    <a href="/Admin/TagsEdit/@tag.Id" class="text-gray">
+                                                        <i class="lni lni-pencil"></i>
+                                                    </a>
+                                                </button>
+                                                <form method="post" asp-page-handler="Delete" asp-route-id="@tag.Id" style="display:inline;">
+                                                    <button type="submit" class="text-danger" onclick="return confirm('Bạn có chắc muốn xóa?');">
+                                                        <i class="lni lni-trash-can"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.arrow').on('click', function () {
+                $(this).toggleClass('collapsed');
+                var target = $(this).data('target');
+                $(target).collapse('toggle');
+            });
+        });
+    </script>
+}
